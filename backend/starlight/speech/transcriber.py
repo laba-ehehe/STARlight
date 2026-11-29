@@ -68,9 +68,16 @@ class SpeechTranscriber:
         segments, info = self.model.transcribe(
             audio, language="en", word_timestamps=True, vad_filter=True,
             initial_prompt=initial_prompt, condition_on_previous_text=False, **options)
-        words = [Word(w.word.strip(), offset + round(w.start * 1000),
-                      offset + round(w.end * 1000), float(w.probability))
-                 for seg in segments for w in (seg.words or []) if w.word.strip()]
+        words: list[Word] = []
+        for w in (w for seg in segments for w in (seg.words or []) if w.word.strip()):
+            word = Word(w.word.strip(), offset + round(w.start * 1000),
+                        offset + round(w.end * 1000), float(w.probability))
+            # Whisper splits "four-person" into " four" + "-person": join them again.
+            if words and w.word.startswith("-") and len(word.text) > 1:
+                prev = words.pop()
+                word = Word(prev.text + word.text, prev.start_ms, word.end_ms,
+                            min(prev.probability, word.probability))
+            words.append(word)
         elapsed_ms = round((time.perf_counter() - started) * 1000)
 
         meta = {"offset_ms": offset, "audio_ms": round(info.duration * 1000),

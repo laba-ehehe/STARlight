@@ -13,7 +13,7 @@ Each model is loaded once and warmed up. Times are the median of 3 runs. The syn
 
 ## Run 1: 2026-11-17, Apple M2 (8 cores), CPU int8
 
-The machine was **not idle**: Chrome and a screen recorder kept the load average at 15–17 on 8 cores. Treat these numbers as an upper bound. They are noisy (small.en with beam 1 took longer than with beam 5).
+The machine was **not idle**: the load average was 7–17 on 8 cores (Chrome, a screen recorder), and the test suite, which also runs Whisper, was run several times while the benchmark was going. Treat these numbers as an upper bound. They are noisy (small.en with beam 1 took longer than with beam 5).
 
 | Model | Beam | Clip | Audio (s) | Transcribe (s) | × real time | Words | WER |
 |---|---:|---|---:|---:|---:|---:|---:|
@@ -41,11 +41,13 @@ A re-run of the 120 s clip with greedy decoding (beam 1) a few minutes later, st
 
 ## Findings
 
-1. **Greedy decoding (beam 1) is the main speed-up:** about 2–3× faster than the default beam 5 on 120 s clips, with the same WER on these clips. The live pass uses beam 1, and the post-session pass keeps beam 5.
-2. **Only tiny.en comes near the 3.5 s budget** for a 120 s answer on this machine. base.en needs about 7 s or more on CPU.
-3. **small.en is post-session only:** it takes 25–80 s per 2-minute answer, which is fine as a background job after the session.
-4. **The Apple GPU backend (MPS) was the fastest and steadiest:** tiny.en took 2.5 s three times in a row. It is experimental in ctranslate2 and only exists on Apple Silicon, so it's an opt-in, not the default.
+1. **Greedy decoding (beam 1) is the main speed-up:** 1.6× (base.en) to 2.8× (tiny.en) faster than the default beam 5 on the 120 s clip, with similar WER. small.en showed the opposite on that clip, which is most likely noise. The live pass uses beam 1, and the post-session pass keeps beam 5.
+2. **No model met the 3.5 s budget on CPU.** tiny.en came closest (3.6 s median in run 1, but 5.9–8.4 s in the re-run); base.en took 6.7–12 s.
+3. **small.en is post-session only:** it takes 29–79 s per 2-minute answer, which is fine as a background job after the session.
+4. **tiny.en on the Apple GPU backend (MPS) is the only setup that met the budget:** 2.5 s three times in a row. base.en on MPS was erratic (4.6–11.4 s). It is experimental in ctranslate2 and only exists on Apple Silicon, so it's an opt-in, not the default.
 5. **WER is low for every model (1.6–4.6 %)** because synthetic speech is clean. Real recordings will show bigger differences between models; re-check with the step 4.4 samples.
+
+6. **The filler prompt works and does not invent fillers** (checked 2026-11-29 on synthetic speech): no fillers were reported on three clean clips (tiny.en and small.en). On a clip with 6 fillers, tiny.en found 6 with the prompt and 3 without it.
 
 ## Decision (provisional)
 
