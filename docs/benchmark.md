@@ -53,9 +53,9 @@ All six decisions are within the 5 s target; the cold CPU one only just. One mac
 ## Findings
 
 1. **Greedy decoding (beam 1) is the main speed-up:** 1.6× (base.en) to 2.8× (tiny.en) faster than the default beam 5 on the 120 s clip, with similar WER. small.en showed the opposite on that clip, which is most likely noise. The live pass uses beam 1, and the post-session pass keeps beam 5.
-2. **No model met the 3.5 s budget on CPU.** tiny.en came closest (3.6 s median in run 1, but 5.9–8.4 s in the re-run); base.en took 6.7–12 s.
+2. **In run 1, under load, no model met the 3.5 s transcription budget on CPU** (run 2, on a quieter machine, met the 5 s end-to-end target). tiny.en came closest (3.6 s median in run 1, but 5.9–8.4 s in the re-run); base.en took 6.7–12 s.
 3. **small.en is post-session only:** it takes 29–79 s per 2-minute answer, which is fine as a background job after the session.
-4. **tiny.en on the Apple GPU backend (MPS) is the only setup that met the budget:** 2.5 s three times in a row. base.en on MPS was erratic (4.6–11.4 s). It is experimental in ctranslate2 and only exists on Apple Silicon, so it's an opt-in, not the default.
+4. **tiny.en on the Apple GPU backend (MPS) was the only setup that met the budget in run 1:** 2.5 s three times in a row. base.en on MPS was erratic (4.6–11.4 s). It is experimental in ctranslate2 and only exists on Apple Silicon, so it's an opt-in, not the default.
 5. **WER is low for every model (1.6–4.6 %)** because synthetic speech is clean. Real recordings will show bigger differences between models; re-check with the step 4.4 samples.
 
 6. **The filler prompt works and does not invent fillers** (checked 2026-11-29 on synthetic speech): no fillers were reported on three clean clips (tiny.en and small.en). On a clip with 6 fillers, tiny.en found 6 with the prompt and 3 without it.
