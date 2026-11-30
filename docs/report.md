@@ -1,6 +1,8 @@
 # STARlight: Milestone #3 report (draft)
 
-**[TODO: names, course, date]**
+CIS4930 Multimedia Expert Systems, University of Florida, Fall 2026 (Prof. Jonathan Kavalan)
+Team: Lan Anh Do (team leader), Bhavana Kavarthapu, Nancy Vutuan, Aradhana Hegde, Parth Upadhyaya
+December 2, 2026
 
 ## 1. Overview
 
@@ -21,10 +23,10 @@ facts.
 | Milestone #2 | Now | Why |
 |---|---|---|
 | 17 rules | 73 rules under 53 numbers (`docs/rules.md`) | Target was at least 50 |
-| Two or three experts confirm the rules | **No rule has been reviewed by an expert.** All 73 have status `hypothesis` | Expert sessions were put on hold. **[TODO: update if one took place; say what happened with the signed statements]** |
-| Work split over five members | **[TODO: who did what]** | |
+| Experts confirm the rules | We emailed the experts and received informal input only: rules need to be specific, and direction on how to format them. **No rule has been confirmed,** so all 73 keep status `hypothesis` | Detailed feedback had not arrived when this report was written |
+| Work split by module over five members | Split by area (section 10) | Milestone #2 was a plan made early; the work was redistributed as the project developed |
 | Follow-up within "5 seconds" in one place, "5–10 seconds" in another | 5 s from pressing Done | Made consistent |
-| "Two domain experts" in the text, three in the table | **[TODO]** | |
+| "Two domain experts" in the text, three in the table | Two: Dr. Amanpreet Kapoor and Crystal Burton | The milestone was inconsistent |
 | Relevance from keyword overlap < 30 % (R10) | Topic cues plus described actions | The spaCy similarity we planned to add scored an off-topic answer above a strong one (section 5) |
 | Live transcription with a small model | `tiny.en` live, `small.en` for the report | Benchmark (section 6) |
 | 32 classes, 79 methods | The planned classes exist except `ReplayPlayer` and `TranscriptView`, which are one React component (`Replay`); some methods moved or were renamed | |
@@ -36,14 +38,14 @@ analysis, system refinement, system examination and system validation.
 
 | Step | Status |
 |---|---|
-| On-site observation, problem discussion, problem description | **[TODO: not done, unless an expert session took place]** |
+| On-site observation, problem discussion, problem description | Not done as sessions; contact with the experts was by email |
 | Problem analysis | R1–R17 drafted by the team for Milestone #2; R18–R54 drafted with an AI tool from common coaching practice. All are hypotheses. **[TODO: confirm]** |
-| System refinement | Rules changed while testing on fixtures we wrote; every change is in `backend/knowledge/CHANGELOG.md` |
-| System examination | **[TODO: not done by experts]** |
-| System validation | **[TODO: section 7]** |
+| System refinement | Rules changed while testing on fixtures we wrote; every change is in `backend/knowledge/CHANGELOG.md`. The experts' informal input (be specific; how to format rules) was general and is not linked to single rules |
+| System examination | Not done by experts |
+| System validation | One recording rated by one person who is not an expert (section 7); not by experts |
 
-Lecture 8 warns "Don't be your own expert!". Without expert review, the rules rest on the
-team and an AI tool, and this is the main limitation of the knowledge base. Each rule carries a
+Lecture 8 warns "Don't be your own expert!". Without a rule-by-rule expert review, the rules
+rest mainly on the team and an AI tool, and this is the main limitation of the knowledge base. Each rule carries a
 `status` and a `source`, so an expert can confirm, revise or reject rules one by one by
 editing a YAML file.
 
@@ -152,8 +154,8 @@ in general. The kit in `validation/` was planned for ten recordings.
 - The recording (`sample03`, 214 s) is the first real session of section 6.
 - DN rated it from 1 to 5. We converted the scores to the three levels afterwards (1–2
   needs-work, 3 adequate, 4–5 strong). DN is not on the team and is not the speaker, and had
-  not seen STARlight's report before rating (as reported by the team). DN has interviewing
-  experience but is not an interview expert.
+  not seen STARlight's report before rating (as reported by the team). DN is a
+  student with interviewing experience, not an interview expert.
 - The rules were changed after looking at this recording and before DN's scores reached us,
   so "after" below is not an independent test. "Before" is the report of the original session,
   which also included the answer to the follow-up.
@@ -181,11 +183,10 @@ story that was not there, and "strong" needed a number that was not a result.
 
 We did not change any rule after DN's ratings. Full output: `validation/results.md`. STAR label
 accuracy was not measured.
-**[TODO: more recordings and raters, if any]**
 
 ## 8. Limitations
 
-- No expert has reviewed the rules, and validation is one recording rated by one person (section 7).
+- Experts gave informal input but did not review the rules one by one, and validation is one recording rated by one person (section 7).
 - The fixtures used to develop the rules were written by us; some thresholds were chosen on them.
 - A story about the wrong topic with several actions is not recognized as off topic, and a short
   on-topic story without cue words can be called off topic.
@@ -198,7 +199,8 @@ accuracy was not measured.
 - "Missing result" has no moment of its own; its marker points to the whole answer.
 - Feedback times depend on Whisper's word times. Accents and background noise were not tested.
 - English only; scanned PDFs cannot be read; one computer, no login.
-- The job descriptions in the tests are ours, not real postings. **[TODO: unless replaced]**
+- The job descriptions in the tests are ours, not real postings. The real session
+  used one real internship posting.
 
 ## 9. User guide
 
@@ -214,14 +216,28 @@ Installation and settings are in `README.md`, the demo in `docs/demo.md`.
 
 ## 10. Contributions and use of AI tools
 
-**[TODO: each member's contribution.]**
+| Member | Contribution |
+|---|---|
+| Lan Anh Do | Team leader; backend; frontend |
+| Bhavana Kavarthapu | Backend; frontend; writing and reviewing rules |
+| Nancy Vutuan | Frontend; writing and reviewing rules |
+| Aradhana Hegde | Validation and testing |
+| Parth Upadhyaya | Validation and testing |
 
-**[TODO: disclose the use of AI coding tools as the course requires. Claude Code was used to
-write code, tests, rules and drafts of this document; describe who directed, reviewed and
-tested the work.]**
+Each member confirmed their role to the team leader. "Reviewing
+rules" here is review by the team; it does not replace review by an expert (section 3).
+
+**AI tools.** The code in the repository, including the automated tests, was written with Claude
+Code (Anthropic) under the direction of the team leader, who tested the application and merged
+every change. All commits come from the team leader's account. Rules R18–R54, the lexicons and
+question bank, and drafts of this report were also written with it. R1–R17 come from Milestone
+#2. The ratings in section 7 are DN's own. No AI tool takes part in the running system's
+reasoning. The course has no
+policy on AI tools (as reported by the team leader); we disclose their use anyway.
+**[TODO: team confirms this paragraph]**
 
 ## Appendix
 
 - Rule table: `docs/rules.md`. Change log: `backend/knowledge/CHANGELOG.md`
 - Benchmark: `docs/benchmark.md`
-- **[TODO: signed expert statements, if any]**
+- **[TODO: signed expert statements: attach if signed, otherwise say they were not]**

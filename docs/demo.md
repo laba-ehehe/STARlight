@@ -22,7 +22,7 @@
 | 2:50 | While it prepares | "The report re-transcribes with a better model and runs the rules forward: analysis, ratings, feedback." |
 | 3:20 | Report: press play, then click a feedback marker and a STAR segment | "Text, audio and feedback share one timeline." |
 | 3:50 | Click a rating that isn't Strong | "WHY NOT: these are the issues that kept it from Strong." Open "Why this feedback?" for HOW |
-| 4:30 | Download XML, then close with validation | **[TODO: your results. If there are none, say validation is still to be done]** |
+| 4:30 | Download XML, then close with validation | "One blind rater scored one real answer. STARlight matched 2 of 4 ratings, and the differences showed us a gap: no rule about transitions." |
 
 **An answer of about 30 s with no result:** "Last fall I was on a three-person team for a hackathon,
 and I was in charge of the data pipeline. We had a day to build a dashboard for campus bus
