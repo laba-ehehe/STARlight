@@ -85,6 +85,7 @@ class Session:
         # Live follow-up decisions (FollowUpDecision.to_dict), plus the session "state"
         # they were based on: {"elapsed_ms": ..., "followups_asked": ...}.
         self.decisions: list[dict[str, Any]] = []
+        self.jd_cues: list[dict[str, Any]] = []     # competency cues found in the JD (M1)
         self._clock = clock or (lambda: time.monotonic() * 1000)
         self._started_ms: float | None = None
         self._ended_ms: float | None = None
@@ -148,6 +149,7 @@ class Session:
                 "job_description": {
                     "source": str(jd.path) if jd and jd.path else "text",
                     "text": jd.text if jd else "",
+                    "cues": self.jd_cues,
                 },
                 "questions": [
                     {**q.to_dict(), "answers": [a.to_dict() for a in self.answers_for(q.qid)],

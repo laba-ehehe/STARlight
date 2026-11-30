@@ -21,6 +21,9 @@ nlp = ["spacy>=3.8"]
 api = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "python-multipart>=0.0.9"]
 dev = ["pytest>=8", "ruff>=0.6", "httpx>=0.27"]
 
+[project.scripts]
+starlight = "starlight.cli:main"
+
 [tool.setuptools.packages.find]
 include = ["starlight*"]
 

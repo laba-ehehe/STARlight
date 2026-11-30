@@ -1,0 +1,13 @@
+Software Engineering Intern (Summer)
+
+You will join a small product team and work closely with designers, data engineers and other
+stakeholders to ship features in a cross-functional environment.
+
+What you will do
+- Collaborate with your teammates in code reviews and daily scrum meetings
+- Write and test web services in Python
+- Communicate progress clearly in writing
+
+Who you are
+- Currently enrolled in a Computer Science degree
+- Comfortable with Git

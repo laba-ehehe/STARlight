@@ -8,11 +8,11 @@ from .kb import KnowledgeBase, Problem
 from .media import AudioClip, MediaObject, Sentence, TextDocument, Transcript, Word
 from .memory import WorkingMemory
 from .rules import Condition, Failure, Match, Rule, RuleError
-from .session import AnswerTurn, PlannedQuestion, Session
+from .session import FORMATS, AnswerTurn, PlannedQuestion, Session
 from .timespan import TimeSpan
 
 __all__ = [
-    "AnswerTurn", "AudioClip", "BackwardResult", "Condition", "ExplanationTrace", "Fact",
+    "FORMATS", "AnswerTurn", "AudioClip", "BackwardResult", "Condition", "ExplanationTrace", "Fact",
     "Failure", "Firing", "FuzzyVariable", "InferenceEngine", "InferenceError", "KnowledgeBase",
     "Match", "MediaObject", "MembershipFunction", "PlannedQuestion", "Problem", "ProofFailure",
     "Rule", "RuleError", "Sentence", "Session", "TextDocument", "TimeSpan", "Transcript",

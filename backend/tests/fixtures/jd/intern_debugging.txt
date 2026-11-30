@@ -1,0 +1,9 @@
+Systems Programming Intern
+
+We are looking for a student who enjoys debugging hard problems. You will be analyzing crash
+reports, diagnosing the root cause and optimizing the slowest parts of our storage engine.
+
+Requirements
+- Analytical mindset and critical thinking
+- Experience with C or Rust
+- Able to troubleshoot unfamiliar code
