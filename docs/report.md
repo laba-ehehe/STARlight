@@ -1,8 +1,5 @@
 # STARlight: Milestone #3 report (draft)
 
-> Draft. **[TODO]** marks what only the team can supply. Nothing here reports a result
-> that was not measured. Remove this note before submitting.
-
 **[TODO: names, course, date]**
 
 ## 1. Overview
@@ -149,13 +146,46 @@ and 13.6 s on CPU, on an 8 GB machine that was swapping memory, so free memory m
 
 ## 7. Validation
 
-**[TODO: paste `validation/results.md` and `validation/star-accuracy.md`. State how many
-recordings, speakers and raters, whether the raters had seen the rules, and whether rules
-were tuned on the same recordings. If it was not done, say so.]**
+**Scope: one recording, one rater.** This is a worked example; it says nothing about accuracy
+in general. The kit in `validation/` was planned for ten recordings.
+
+- The recording (`sample03`, 214 s) is the first real session of section 6.
+- DN rated it from 1 to 5. We converted the scores to the three levels afterwards (1–2
+  needs-work, 3 adequate, 4–5 strong). DN is not on the team and is not the speaker, and had
+  not seen STARlight's report before rating (as reported by the team). DN has interviewing
+  experience but is not an interview expert.
+- The rules were changed after looking at this recording and before DN's scores reached us,
+  so "after" below is not an independent test. "Before" is the report of the original session,
+  which also included the answer to the follow-up.
+
+| | DN | STARlight before the fixes | STARlight after the fixes |
+|---|---|---|---|
+| Relevance | strong (5) | strong | strong |
+| Clarity | strong (4) | strong | strong |
+| Organization | needs-work (2) | needs-work | adequate |
+| Examples | strong (4) | strong | adequate |
+| Follow-up | none | evidence (R8) | evidence (R8) |
+
+Agreement on the four criteria was 4 of 4 before the fixes and 2 of 4 after them. (If a 4 is
+read as adequate instead of strong, it is 2 of 4 both times.) We kept the
+fixes because two of the earlier matches rested on wrong reasons: "needs-work" needed a second
+story that was not there, and "strong" needed a number that was not a result.
+
+**What we learned from the differences:**
+- **Organization:** DN's reasons were missing transitions ("needs better transitions to show
+  where they are") and length. STARlight found the length (R13). It has no rule about
+  transitions between the parts of the answer, which is a gap in the knowledge base.
+- **Examples and follow-up:** R8 asks for a number or a reaction behind every result and calls
+  the example adequate without one. DN considered the answer complete. One rater cannot say
+  whether R8 is too strict; it is a question for an expert.
+
+We did not change any rule after DN's ratings. Full output: `validation/results.md`. STAR label
+accuracy was not measured.
+**[TODO: more recordings and raters, if any]**
 
 ## 8. Limitations
 
-- No expert has reviewed the rules, and **[TODO: validation status]**.
+- No expert has reviewed the rules, and validation is one recording rated by one person (section 7).
 - The fixtures used to develop the rules were written by us; some thresholds were chosen on them.
 - A story about the wrong topic with several actions is not recognized as off topic, and a short
   on-topic story without cue words can be called off topic.
