@@ -10,6 +10,7 @@ from starlight.core import Fact, TimeSpan, Transcript
 BACKEND = Path(__file__).resolve().parents[1]
 KNOWLEDGE = BACKEND / "knowledge"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
+REPO_VALIDATION = BACKEND.parent / "validation"
 REPO = BACKEND.parent
 
 sys.path.insert(0, str(BACKEND / "scripts"))
