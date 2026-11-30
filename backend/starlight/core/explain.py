@@ -103,6 +103,7 @@ class ExplanationTrace:
                 entry = {"rule": rule.id, "rule_name": rule.name, **failure.to_dict()}
                 if failure.blocking is not None:
                     entry["blocking_how"] = self.how(failure.blocking)
+                    entry["all_blocking_how"] = [self.how(f) for f in failure.all_blocking]
                 reasons.append(entry)
         if not reasons:
             reasons.append({"rule": None,

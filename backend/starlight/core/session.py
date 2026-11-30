@@ -82,6 +82,9 @@ class Session:
         self.created_at = datetime.now(UTC)
         self.questions: list[PlannedQuestion] = []
         self.answers: list[AnswerTurn] = []
+        # Live follow-up decisions (FollowUpDecision.to_dict), plus the session "state"
+        # they were based on: {"elapsed_ms": ..., "followups_asked": ...}.
+        self.decisions: list[dict[str, Any]] = []
         self._clock = clock or (lambda: time.monotonic() * 1000)
         self._started_ms: float | None = None
         self._ended_ms: float | None = None
@@ -122,6 +125,10 @@ class Session:
     def answers_for(self, qid: str) -> list[AnswerTurn]:
         return [a for a in self.answers if a.qid == qid]
 
+    def decisions_for(self, qid: str) -> list[dict[str, Any]]:
+        return [{k: v for k, v in d.items() if k != "state"} for d in self.decisions
+                if d["after_turn"].rsplit(".", 1)[0] == qid]
+
     def question(self, qid: str) -> PlannedQuestion:
         for q in self.questions:
             if q.qid == qid:
@@ -143,7 +150,8 @@ class Session:
                     "text": jd.text if jd else "",
                 },
                 "questions": [
-                    {**q.to_dict(), "answers": [a.to_dict() for a in self.answers_for(q.qid)]}
+                    {**q.to_dict(), "answers": [a.to_dict() for a in self.answers_for(q.qid)],
+                     "followup_decisions": self.decisions_for(q.qid)}
                     for q in self.questions
                 ],
             }

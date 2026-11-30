@@ -65,6 +65,21 @@
         "reason": { "type": "string", "description": "Which planning rule chose it, e.g. 'R2: JD mentions team'." },
         "answers": { "type": "array", "items": { "$ref": "#/$defs/Answer" } },
         "ratings": { "$ref": "#/$defs/Ratings" },
+        "rating_explanations": {
+          "description": "Per criterion: HOW the rating was concluded and WHY NOT strong.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["level", "rule_id", "how"],
+            "additionalProperties": false,
+            "properties": {
+              "level": { "$ref": "#/$defs/Level" },
+              "rule_id": { "type": "string" },
+              "how": { "$ref": "#/$defs/HowNode" },
+              "why_not": { "type": ["object", "null"] }
+            }
+          }
+        },
         "feedback": { "type": "array", "items": { "$ref": "#/$defs/Feedback" } },
         "followup_decisions": { "type": "array", "items": { "$ref": "#/$defs/FollowUpDecision" } }
       }
@@ -156,6 +171,11 @@
         "rule_id": { "type": "string", "minLength": 1 },
         "strength": { "type": "number", "minimum": 0, "maximum": 1 },
         "how": { "$ref": "#/$defs/HowNode" },
+        "markers": {
+          "description": "Single moments behind the item: each filler, pause or hedge.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/Event" }
+        },
         "why_not": { "type": ["object", "null"] }
       }
     },

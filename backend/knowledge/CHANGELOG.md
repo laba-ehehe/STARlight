@@ -4,6 +4,12 @@ Every change to a rule, threshold, fuzzy set, lexicon or question goes here: wha
 
 Rule status: `hypothesis` (drafted from coaching practice) → `team-reviewed` → `confirmed` / `revised` / `rejected` after expert review.
 
+## 2026-11-29 — M7: ratings
+
+- **R54a–d, R50e (new), R50a/b/d (changed):** a one-sentence, off-topic, hypothetical or generic answer has no real example, so `examples` is needs-work. Before, such an answer could be adequate because it had at most one `examples` issue. This follows the plan's R50 ("real example + ownership + result … / fewer").
+- **R48a:** "strong" clarity needs a PACE fact (at least 10 words), so silence is not rated strong.
+- **Schema:** `Feedback.markers` (each filler, pause or hedge) and `Question.rating_explanations` (HOW and WHY NOT per rating), both optional.
+
 ## 2026-11-29 — Stages 3C and 3D: content extraction
 
 - **Lexicon:** added "my task was" to the Task cues (3C) and a `relevance_cues` section, words that answers about each competency tend to use. The `competencies` section is job-description language, which candidates rarely use in stories.
