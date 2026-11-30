@@ -129,9 +129,16 @@ class InferenceEngine:
 
         return sorted(agenda, key=key)
 
-    def reset(self) -> None:
-        """Forget which matches have fired (working memory is left alone)."""
-        self._fired.clear()
+    def reset(self, rule_ids: Iterable[str] | None = None) -> None:
+        """Forget which matches have fired, of these rules or of all rules.
+
+        Working memory is left alone.
+        """
+        if rule_ids is None:
+            self._fired.clear()
+            return
+        ids = set(rule_ids)
+        self._fired = {key for key in self._fired if key[0] not in ids}
 
     def _matches_for(self, rule: Rule) -> list[tuple[Match, float]]:
         out = []
