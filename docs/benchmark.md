@@ -39,6 +39,17 @@ A re-run of the 120 s clip with greedy decoding (beam 1) a few minutes later, st
 | MPS float16 | tiny.en | **2.54, 2.55, 2.57** |
 | MPS float16 | base.en | 4.58, 11.42, 7.59 |
 
+## Run 2: 2026-11-29, through the web API, same Apple M2
+
+Time from the `finish` request to the follow-up decision for a synthetic 120 s answer, `tiny.en`, beam 1. This includes assembling the chunks, decoding, transcription, rules and the replay copy. Load average 3–5. Three requests in a row on a freshly started server; the first one is cold.
+
+| Device | 1st (s) | 2nd (s) | 3rd (s) | Report after the session, `small.en` (s) |
+|---|---:|---:|---:|---:|
+| CPU int8 | 4.92 | 3.75 | 3.61 | 28.8 |
+| MPS float16 | 3.15 | 2.89 | 2.81 | 18.8 |
+
+All six decisions are within the 5 s target; the cold CPU one only just. One machine, one synthetic clip: repeat on the demo laptop with a real recording.
+
 ## Findings
 
 1. **Greedy decoding (beam 1) is the main speed-up:** 1.6× (base.en) to 2.8× (tiny.en) faster than the default beam 5 on the 120 s clip, with similar WER. small.en showed the opposite on that clip, which is most likely noise. The live pass uses beam 1, and the post-session pass keeps beam 5.
