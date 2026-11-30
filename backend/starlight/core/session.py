@@ -100,6 +100,10 @@ class Session:
         if self._ended_ms is None:
             self._ended_ms = self._clock()
 
+    def restore_elapsed(self, elapsed_ms: int) -> None:
+        """Set the clock of a session loaded from storage; it stands still from here."""
+        self._started_ms, self._ended_ms = 0, elapsed_ms
+
     @property
     def duration_ms(self) -> int:
         return self.duration_min * 60_000

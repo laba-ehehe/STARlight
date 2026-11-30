@@ -7,6 +7,7 @@ the session timeline, so a session can also be replayed from files.
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,19 @@ from .planner.bank import QuestionBank
 from .planner.planner import SessionPlan, SessionPlanner
 
 SPACY_MODEL = "en_core_web_md"
+
+
+@dataclass(frozen=True)
+class Prompt:
+    """What the interviewer says next, and which turn answers it."""
+
+    turn_id: str
+    qid: str
+    text: str
+    followup: bool
+
+    def to_dict(self) -> dict:
+        return asdict(self)
 
 
 class SessionController:
@@ -74,6 +88,21 @@ class SessionController:
             "state": {"elapsed_ms": int(question_elapsed_ms),
                       "followups_asked": followups_asked}})
         return decision
+
+    @staticmethod
+    def current_prompt(session: Session) -> Prompt | None:
+        """The prompt waiting for an answer, or None when the session is over."""
+        if not session.answers:
+            q = session.questions[0]
+            return Prompt(f"{q.qid}.0", q.qid, q.text, False)
+        last, decision = session.answers[-1], session.decisions[-1]
+        if decision["action"] == "followup":
+            turn_no = len(session.answers_for(last.qid))
+            return Prompt(f"{last.qid}.{turn_no}", last.qid, decision["text"], True)
+        if decision["action"] == "next":
+            q = SessionController.next_question(session, last.qid)
+            return Prompt(f"{q.qid}.0", q.qid, q.text, False)
+        return None
 
     @staticmethod
     def next_question(session: Session, qid: str) -> Any | None:

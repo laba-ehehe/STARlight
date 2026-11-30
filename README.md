@@ -14,9 +14,16 @@ questions, and returns a transcript with timestamped coaching feedback.
 ```bash
 cd backend
 python3.12 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev,nlp,speech,api]"
+python -m spacy download en_core_web_md
 pytest -q          # run the tests
 ruff check .       # lint
+```
+
+Run a session from files, or start the web API (the first start downloads the Whisper models):
+```bash
+starlight run --jd tests/fixtures/jd/intern_teamwork.txt --answers my_answer.webm
+uvicorn starlight.api.app:app          # http://localhost:8000/docs
 ```
 
 Validate the knowledge base after editing any YAML file:
