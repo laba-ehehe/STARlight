@@ -31,3 +31,14 @@ Validate the knowledge base after editing any YAML file:
 ```bash
 python -c "from starlight.core import KnowledgeBase as K; print(*K.load('knowledge').validate() or ['OK'], sep='\n')"
 ```
+
+## Web app
+
+Start the API as above, then in a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173 (use Chrome)
+npm test           # run the tests
+```
