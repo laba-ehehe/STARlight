@@ -8,3 +8,7 @@ backend/data/
 node_modules/
 dist/
 .DS_Store
+
+# Voices and transcripts of validation speakers stay local (public repository)
+validation/audio/
+validation/transcripts/
