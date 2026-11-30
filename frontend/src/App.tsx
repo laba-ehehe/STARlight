@@ -18,10 +18,15 @@ export function App() {
   return (
     <>
       <header className="top">
-        <a className="brand" href="#/">
-          <span aria-hidden="true">★</span> STARlight
-        </a>
-        <span className="muted">Behavioral interview practice</span>
+        <div className="top-in">
+          <a className="brand" href="#/">
+            <i aria-hidden="true" />
+            <span>
+              <b>STAR</b>light
+            </span>
+          </a>
+          <Steps at={sid ? STEPS.findIndex((s) => s.page === page) : 0} />
+        </div>
       </header>
       <main>
         {!sid && <SetupPage />}
@@ -30,6 +35,29 @@ export function App() {
         {sid && page === "report" && <ReportPage key={sid} sid={sid} />}
       </main>
     </>
+  );
+}
+
+const STEPS = [
+  { page: "setup", name: "Set up" },
+  { page: "plan", name: "Plan" },
+  { page: "live", name: "Interview" },
+  { page: "report", name: "Report" },
+];
+
+function Steps({ at }: { at: number }) {
+  return (
+    <ol className="steps" aria-label="Steps">
+      {STEPS.map((s, i) => (
+        <li
+          key={s.page}
+          className={i === at ? "here" : i < at ? "past" : ""}
+          aria-current={i === at ? "step" : undefined}
+        >
+          {s.name}
+        </li>
+      ))}
+    </ol>
   );
 }
 

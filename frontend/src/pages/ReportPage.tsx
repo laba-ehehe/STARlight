@@ -64,7 +64,7 @@ export function ReportPage({ sid }: { sid: string }) {
   if (!report)
     return (
       <p className="muted" aria-live="polite">
-        Preparing your report … this takes up to a minute per answer.
+        <span className="twinkle" aria-hidden="true" /> Preparing your report … this takes up to a minute per answer.
       </p>
     );
 

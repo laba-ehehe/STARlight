@@ -6,6 +6,7 @@ import { isWholeAnswer, LEVEL_NAMES, turnAt } from "./place";
 import { Replay, type ReplayHandle } from "./Replay";
 
 const CRITERIA: Criterion[] = ["relevance", "clarity", "organization", "examples"];
+const LEVELS = ["needs-work", "adequate", "strong"];
 const POLARITY = { positive: "Strength", negative: "Improve", note: "Note" } as const;
 
 export function QuestionReport({ question: q }: { question: ReportQuestion }) {
@@ -51,6 +52,13 @@ export function QuestionReport({ question: q }: { question: ReportQuestion }) {
               <strong className={`level ${level ?? ""}`}>
                 {level ? LEVEL_NAMES[level] : "Not rated"}
               </strong>
+              {level && (
+                <span className="stars" aria-hidden="true">
+                  {LEVELS.map((l, i) => (
+                    <i key={l} className={i <= LEVELS.indexOf(level) ? "lit" : ""} />
+                  ))}
+                </span>
+              )}
             </button>
           );
         })}

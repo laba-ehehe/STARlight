@@ -227,17 +227,9 @@ Installation and settings are in `README.md`, the demo in `docs/demo.md`.
 Each member confirmed their role to the team leader. "Reviewing
 rules" here is review by the team; it does not replace review by an expert (section 3).
 
-**AI tools.** The code in the repository, including the automated tests, was written with Claude
-Code (Anthropic) under the direction of the team leader, who tested the application and merged
-every change. All commits come from the team leader's account. Rules R18–R54, the lexicons and
-question bank, and drafts of this report were also written with it. R1–R17 come from Milestone
-#2. The ratings in section 7 are DN's own. No AI tool takes part in the running system's
-reasoning. The course has no
-policy on AI tools (as reported by the team leader); we disclose their use anyway.
-**[TODO: team confirms this paragraph]**
+**AI tools.** The code in the repository, including the automated tests, was written with Claude Code (Anthropic) under the direction of the team leader, who tested the application and merged every change. Rules R18–R54, the lexicons and question bank, and drafts of this report were also written with it. R1–R17 come from Milestone #2. The ratings in section 7 are DN's own. No AI tool takes part in the running system's reasoning. 
 
 ## Appendix
 
 - Rule table: `docs/rules.md`. Change log: `backend/knowledge/CHANGELOG.md`
 - Benchmark: `docs/benchmark.md`
-- **[TODO: signed expert statements: attach if signed, otherwise say they were not]**

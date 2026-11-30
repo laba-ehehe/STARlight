@@ -1,5 +1,5 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import type { Answer, Feedback } from "../api/types";
+import type { Answer, Feedback, TimeSpan } from "../api/types";
 import { clock } from "../live/timer";
 import { wordAt, within } from "./place";
 
@@ -62,6 +62,7 @@ export function Replay({
     },
   }));
 
+  const isShort = (s: TimeSpan) => (s.end_ms - s.start_ms) / duration < 0.1;
   const at = (ms: number) => `${Math.min(100, Math.max(0, ((ms - offset) / duration) * 100))}%`;
   const current = now < 0 ? -1 : wordAt(words, now);
   const marks = feedback.flatMap((f) =>
@@ -113,7 +114,7 @@ export function Replay({
               <button
                 key={s.index}
                 type="button"
-                className={`segment ${s.label}`}
+                className={`segment ${s.label} ${isShort(s.span) ? "short" : ""}`}
                 style={{
                   left: at(s.span.start_ms),
                   width: `${((s.span.end_ms - s.span.start_ms) / duration) * 100}%`,
@@ -123,7 +124,7 @@ export function Replay({
                 onClick={() => seek(s.span.start_ms)}
               >
                 <span>
-                  {(s.span.end_ms - s.span.start_ms) / duration < 0.1
+                  {isShort(s.span)
                     ? (LABELS[s.label] ?? s.label)[0]
                     : (LABELS[s.label] ?? s.label)}
                 </span>

@@ -208,6 +208,15 @@ function Interview({ session }: { session: SessionState }) {
             {prompt.followup && <span className="tag accent">Follow-up</span>}
           </p>
           <p className="prompt">{prompt.text}</p>
+          {question && (
+            <div className={over ? "budget late" : "budget"} aria-hidden="true">
+              <span
+                style={{
+                  width: `${Math.min(100, (timer.questionElapsed() / question.budget_ms) * 100)}%`,
+                }}
+              />
+            </div>
+          )}
         </section>
       )}
 
@@ -226,7 +235,11 @@ function Interview({ session }: { session: SessionState }) {
         )}
         {paused && "Paused"}
         {phase === "starting" && "Starting the microphone …"}
-        {phase === "thinking" && "Thinking …"}
+        {phase === "thinking" && (
+          <>
+            <span className="twinkle" aria-hidden="true" /> Thinking …
+          </>
+        )}
       </p>
       {error && (
         <p className="error" role="alert">
