@@ -11,7 +11,7 @@ from starlight.core import Transcript
 S, T, A, R = "situation", "task", "action", "result"
 
 EXPECTED = {
-    "strong": [S, S, T, A, A, A, R, R],
+    "strong": [S, S, T, A, A, A, A, A, A, A, R, R],
     "no_result": [S, S, A, A, None],
     "we_heavy": [S, A, A, A, R],
     "hypothetical": [A, A, A, A, A],
@@ -36,10 +36,10 @@ def test_consecutive_labels_merge_into_segments(nlp):
     t = fixture("strong")
     segs = StarSegmenter(t, nlp).segments()
     assert [(s.label, s.index, len(s.sentences)) for s in segs] == [
-        (S, 0, 2), (T, 1, 1), (A, 2, 3), (R, 3, 2)]
+        (S, 0, 2), (T, 1, 1), (A, 2, 7), (R, 3, 2)]
     sentences = t.sentences()
     assert segs[2].span.start_ms == sentences[3].span.start_ms
-    assert segs[2].span.end_ms == sentences[5].span.end_ms
+    assert segs[2].span.end_ms == sentences[9].span.end_ms
     assert all(a.span.end_ms <= b.span.start_ms for a, b in pairwise(segs))
 
 

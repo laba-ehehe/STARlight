@@ -17,7 +17,7 @@ from ..lexicon import Lexicon
 
 LABELS = ("situation", "task", "action", "result")     # ties go to the earlier label
 
-CUE = 1.0                  # per cue phrase, at most MAX_CUES
+CUE = 1.25                 # per cue phrase, at most MAX_CUES; outweighs any one other feature
 MAX_CUES = 2
 FIRST_PERSON_ACTION = 1.0  # "I wrote …", "we'd split …"
 STATE = 0.5                # "our database was failing", "we had two weeks"
@@ -104,8 +104,11 @@ class StarSegmenter:
                 add(label, CUE, f"cue '{m.phrase}'")
 
         doc = self.nlp(sentence.text)
-        if action := first_person_action(doc):
-            add("action", FIRST_PERSON_ACTION, action)
+        verbs = action_verbs(doc)
+        hypothetical = any(conditional for *_, conditional in verbs)
+        if verbs:
+            subj, verb, _ = verbs[0]
+            add("action", FIRST_PERSON_ACTION, f"{subj.text} {verb.text}")
         if past_state(doc):
             add("situation", STATE, "past state")
         if any(e.label_ == "DATE" and e.start <= 1 for e in doc.ents):
@@ -119,6 +122,10 @@ class StarSegmenter:
             add("situation", POSITION, "early in the answer")
         elif n >= 3 and k >= n - max(1, n / 4):
             add("result", POSITION, "late in the answer")
+            # "We won second place" / "the launch failed" at the end is an outcome.
+            for section in () if hypothetical else ("result_evidence", "negative_outcomes"):
+                for m in self.lexicon.find(sentence.words, section)[:1]:
+                    add("result", CUE, f"outcome '{m.phrase}'")
 
         best = max(LABELS, key=lambda label: scores[label])
         return SentenceLabel(sentence, best if scores[best] >= MIN_SCORE else None,
@@ -157,11 +164,6 @@ def action_verbs(doc: Any) -> list[tuple[Any, Any, bool]]:
         if conditional or tok.tag_ == "VBD":
             out.append((subj, tok, conditional))
     return out
-
-
-def first_person_action(doc: Any) -> str | None:
-    verbs = action_verbs(doc)
-    return f"{verbs[0][0].text} {verbs[0][1].text}" if verbs else None
 
 
 def past_state(doc: Any) -> bool:

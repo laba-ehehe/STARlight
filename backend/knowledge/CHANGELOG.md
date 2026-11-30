@@ -4,6 +4,18 @@ Every change to a rule, threshold, fuzzy set, lexicon or question goes here: wha
 
 Rule status: `hypothesis` (drafted from coaching practice) → `team-reviewed` → `confirmed` / `revised` / `rejected` after expert review.
 
+## 2026-11-29 — Stages 3C and 3D: content extraction
+
+- **Lexicon:** added "my task was" to the Task cues (3C) and a `relevance_cues` section, words that answers about each competency tend to use. The `competencies` section is job-description language, which candidates rarely use in stories.
+- **RELEVANCE (R10) changed from the plan.** The plan blended cue overlap with spaCy vector similarity. On our fixtures similarity scored the off-topic answer 0.94 and the strong answer 0.90, so it was dropped. Now: 0.6 × (distinct topic cues, full at 2) + 0.4 × (first-person event verbs, full at 4). R10's 0.3 threshold is unchanged.
+  - Check on 20 short answers we wrote ourselves (`tests/fixtures/relevance.yaml`): 10/10 on the set used to choose the formula, 9/10 on the held-out set. The miss is an on-topic process-improvement story with no cue words, wrongly called off-topic. It was not tuned away.
+  - Known limitation: an answer that tells a story about the wrong topic with 3 or more actions is not flagged.
+- **STAR labels:** weak evidence leaves a sentence unlabeled; a cue phrase (1.25) outweighs any one other feature; an outcome named late in the answer ("won", "failed") counts towards Result unless the sentence is hypothetical.
+- **STORY-COUNT:** a new story needs a Situation *after* an Action or Result, so a split setup is not counted as two stories.
+- **INITIATIVE-VERB (R37)** needs "I" as (part of) the subject; "my manager decided" does not count.
+- **CONTEXT-IN-OPENING (R5)** looks at the first 20 % of words, but at least one whole sentence.
+- **Limitation, R9:** "I would" for past habits ("I would meet them weekly") counts as hypothetical.
+
 ## 2026-11-17 — Phase 2: R18–R53, lexicons, question bank, schema
 
 ### Rule language

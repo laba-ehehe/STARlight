@@ -402,434 +402,980 @@
   },
   {
    "w": "I",
-   "start_ms": 69312,
-   "end_ms": 69616,
+   "start_ms": 68712,
+   "end_ms": 69016,
    "p": 0.95
   },
   {
-   "w": "added",
-   "start_ms": 69616,
-   "end_ms": 70016,
+   "w": "wrote",
+   "start_ms": 69016,
+   "end_ms": 69416,
+   "p": 0.95
+  },
+  {
+   "w": "a",
+   "start_ms": 69416,
+   "end_ms": 69720,
+   "p": 0.95
+  },
+  {
+   "w": "small",
+   "start_ms": 69720,
+   "end_ms": 70120,
+   "p": 0.95
+  },
+  {
+   "w": "load",
+   "start_ms": 70120,
+   "end_ms": 70496,
+   "p": 0.95
+  },
+  {
+   "w": "test",
+   "start_ms": 70496,
+   "end_ms": 70872,
+   "p": 0.95
+  },
+  {
+   "w": "that",
+   "start_ms": 70872,
+   "end_ms": 71248,
+   "p": 0.95
+  },
+  {
+   "w": "replayed",
+   "start_ms": 71248,
+   "end_ms": 71720,
    "p": 0.95
   },
   {
    "w": "two",
-   "start_ms": 70016,
-   "end_ms": 70368,
+   "start_ms": 71720,
+   "end_ms": 72072,
    "p": 0.95
   },
   {
-   "w": "indexes,",
-   "start_ms": 70368,
-   "end_ms": 70840,
+   "w": "hundred",
+   "start_ms": 72072,
+   "end_ms": 72520,
    "p": 0.95
   },
   {
-   "w": "rewrote",
-   "start_ms": 70840,
-   "end_ms": 71288,
+   "w": "searches",
+   "start_ms": 72520,
+   "end_ms": 72992,
    "p": 0.95
   },
   {
-   "w": "the",
-   "start_ms": 71288,
-   "end_ms": 71640,
+   "w": "at",
+   "start_ms": 72992,
+   "end_ms": 73320,
    "p": 0.95
   },
   {
-   "w": "slowest",
-   "start_ms": 71640,
-   "end_ms": 72088,
-   "p": 0.95
-  },
-  {
-   "w": "query",
-   "start_ms": 72088,
-   "end_ms": 72488,
-   "p": 0.95
-  },
-  {
-   "w": "as",
-   "start_ms": 72488,
-   "end_ms": 72816,
-   "p": 0.95
-  },
-  {
-   "w": "a",
-   "start_ms": 72816,
-   "end_ms": 73120,
-   "p": 0.95
-  },
-  {
-   "w": "join,",
-   "start_ms": 73120,
-   "end_ms": 73520,
-   "p": 0.95
-  },
-  {
-   "w": "and",
-   "start_ms": 73520,
-   "end_ms": 73872,
-   "p": 0.95
-  },
-  {
-   "w": "set",
-   "start_ms": 73872,
-   "end_ms": 74224,
-   "p": 0.95
-  },
-  {
-   "w": "up",
-   "start_ms": 74224,
-   "end_ms": 74552,
-   "p": 0.95
-  },
-  {
-   "w": "a",
-   "start_ms": 74552,
-   "end_ms": 74856,
-   "p": 0.95
-  },
-  {
-   "w": "cache",
-   "start_ms": 74856,
-   "end_ms": 75256,
-   "p": 0.95
-  },
-  {
-   "w": "for",
-   "start_ms": 75256,
-   "end_ms": 75608,
-   "p": 0.95
-  },
-  {
-   "w": "repeated",
-   "start_ms": 75608,
-   "end_ms": 76080,
-   "p": 0.95
-  },
-  {
-   "w": "searches.",
-   "start_ms": 76080,
-   "end_ms": 76576,
-   "p": 0.95
-  },
-  {
-   "w": "I",
-   "start_ms": 76756,
-   "end_ms": 77060,
-   "p": 0.95
-  },
-  {
-   "w": "also",
-   "start_ms": 77060,
-   "end_ms": 77436,
-   "p": 0.95
-  },
-  {
-   "w": "paired",
-   "start_ms": 77436,
-   "end_ms": 77860,
-   "p": 0.95
-  },
-  {
-   "w": "with",
-   "start_ms": 77860,
-   "end_ms": 78236,
-   "p": 0.95
-  },
-  {
-   "w": "our",
-   "start_ms": 78236,
-   "end_ms": 78588,
-   "p": 0.95
-  },
-  {
-   "w": "frontend",
-   "start_ms": 78588,
-   "end_ms": 79060,
-   "p": 0.95
-  },
-  {
-   "w": "developer",
-   "start_ms": 79060,
-   "end_ms": 79556,
+   "w": "once,",
+   "start_ms": 73320,
+   "end_ms": 73720,
    "p": 0.95
   },
   {
    "w": "so",
-   "start_ms": 79556,
-   "end_ms": 79884,
+   "start_ms": 73720,
+   "end_ms": 74048,
+   "p": 0.95
+  },
+  {
+   "w": "I",
+   "start_ms": 74048,
+   "end_ms": 74352,
+   "p": 0.95
+  },
+  {
+   "w": "could",
+   "start_ms": 74352,
+   "end_ms": 74752,
+   "p": 0.95
+  },
+  {
+   "w": "measure",
+   "start_ms": 74752,
+   "end_ms": 75200,
+   "p": 0.95
+  },
+  {
+   "w": "every",
+   "start_ms": 75200,
+   "end_ms": 75600,
+   "p": 0.95
+  },
+  {
+   "w": "change",
+   "start_ms": 75600,
+   "end_ms": 76024,
+   "p": 0.95
+  },
+  {
+   "w": "instead",
+   "start_ms": 76024,
+   "end_ms": 76472,
+   "p": 0.95
+  },
+  {
+   "w": "of",
+   "start_ms": 76472,
+   "end_ms": 76800,
+   "p": 0.95
+  },
+  {
+   "w": "guessing.",
+   "start_ms": 76800,
+   "end_ms": 77296,
+   "p": 0.95
+  },
+  {
+   "w": "I",
+   "start_ms": 77476,
+   "end_ms": 77780,
+   "p": 0.95
+  },
+  {
+   "w": "added",
+   "start_ms": 77780,
+   "end_ms": 78180,
+   "p": 0.95
+  },
+  {
+   "w": "two",
+   "start_ms": 78180,
+   "end_ms": 78532,
+   "p": 0.95
+  },
+  {
+   "w": "indexes,",
+   "start_ms": 78532,
+   "end_ms": 79004,
+   "p": 0.95
+  },
+  {
+   "w": "rewrote",
+   "start_ms": 79004,
+   "end_ms": 79452,
    "p": 0.95
   },
   {
    "w": "the",
-   "start_ms": 79884,
-   "end_ms": 80236,
+   "start_ms": 79452,
+   "end_ms": 79804,
    "p": 0.95
   },
   {
-   "w": "app",
-   "start_ms": 80236,
-   "end_ms": 80588,
+   "w": "slowest",
+   "start_ms": 79804,
+   "end_ms": 80252,
    "p": 0.95
   },
   {
-   "w": "showed",
-   "start_ms": 80588,
-   "end_ms": 81012,
-   "p": 0.95
-  },
-  {
-   "w": "results",
-   "start_ms": 81012,
-   "end_ms": 81460,
-   "p": 0.95
-  },
-  {
-   "w": "while",
-   "start_ms": 81460,
-   "end_ms": 81860,
-   "p": 0.95
-  },
-  {
-   "w": "the",
-   "start_ms": 81860,
-   "end_ms": 82212,
-   "p": 0.95
-  },
-  {
-   "w": "rest",
-   "start_ms": 82212,
-   "end_ms": 82588,
-   "p": 0.95
-  },
-  {
-   "w": "loaded.",
-   "start_ms": 82588,
-   "end_ms": 83036,
-   "p": 0.95
-  },
-  {
-   "w": "As",
-   "start_ms": 83216,
-   "end_ms": 83544,
-   "p": 0.95
-  },
-  {
-   "w": "a",
-   "start_ms": 83544,
-   "end_ms": 83848,
-   "p": 0.95
-  },
-  {
-   "w": "result,",
-   "start_ms": 83848,
-   "end_ms": 84296,
-   "p": 0.95
-  },
-  {
-   "w": "search",
-   "start_ms": 84296,
-   "end_ms": 84720,
-   "p": 0.95
-  },
-  {
-   "w": "time",
-   "start_ms": 84720,
-   "end_ms": 85096,
-   "p": 0.95
-  },
-  {
-   "w": "dropped",
-   "start_ms": 85096,
-   "end_ms": 85544,
-   "p": 0.95
-  },
-  {
-   "w": "from",
-   "start_ms": 85544,
-   "end_ms": 85920,
-   "p": 0.95
-  },
-  {
-   "w": "four",
-   "start_ms": 85920,
-   "end_ms": 86296,
-   "p": 0.95
-  },
-  {
-   "w": "seconds",
-   "start_ms": 86296,
-   "end_ms": 86744,
-   "p": 0.95
-  },
-  {
-   "w": "to",
-   "start_ms": 86744,
-   "end_ms": 87072,
-   "p": 0.95
-  },
-  {
-   "w": "300",
-   "start_ms": 87072,
-   "end_ms": 87424,
-   "p": 0.95
-  },
-  {
-   "w": "milliseconds,",
-   "start_ms": 87424,
-   "end_ms": 87944,
-   "p": 0.95
-  },
-  {
-   "w": "and",
-   "start_ms": 87944,
-   "end_ms": 88296,
-   "p": 0.95
-  },
-  {
-   "w": "we",
-   "start_ms": 88296,
-   "end_ms": 88624,
-   "p": 0.95
-  },
-  {
-   "w": "demoed",
-   "start_ms": 88624,
-   "end_ms": 89048,
-   "p": 0.95
-  },
-  {
-   "w": "on",
-   "start_ms": 89048,
-   "end_ms": 89376,
-   "p": 0.95
-  },
-  {
-   "w": "time.",
-   "start_ms": 89376,
-   "end_ms": 89776,
-   "p": 0.95
-  },
-  {
-   "w": "Our",
-   "start_ms": 89956,
-   "end_ms": 90308,
-   "p": 0.95
-  },
-  {
-   "w": "professor",
-   "start_ms": 90308,
-   "end_ms": 90804,
-   "p": 0.95
-  },
-  {
-   "w": "used",
-   "start_ms": 90804,
-   "end_ms": 91180,
-   "p": 0.95
-  },
-  {
-   "w": "our",
-   "start_ms": 91180,
-   "end_ms": 91532,
-   "p": 0.95
-  },
-  {
-   "w": "project",
-   "start_ms": 91532,
-   "end_ms": 91980,
+   "w": "query",
+   "start_ms": 80252,
+   "end_ms": 80652,
    "p": 0.95
   },
   {
    "w": "as",
-   "start_ms": 91980,
-   "end_ms": 92308,
+   "start_ms": 80652,
+   "end_ms": 80980,
    "p": 0.95
   },
   {
-   "w": "the",
-   "start_ms": 92308,
-   "end_ms": 92660,
+   "w": "a",
+   "start_ms": 80980,
+   "end_ms": 81284,
    "p": 0.95
   },
   {
-   "w": "example",
-   "start_ms": 92660,
-   "end_ms": 93108,
-   "p": 0.95
-  },
-  {
-   "w": "for",
-   "start_ms": 93108,
-   "end_ms": 93460,
-   "p": 0.95
-  },
-  {
-   "w": "the",
-   "start_ms": 93460,
-   "end_ms": 93812,
-   "p": 0.95
-  },
-  {
-   "w": "next",
-   "start_ms": 93812,
-   "end_ms": 94188,
-   "p": 0.95
-  },
-  {
-   "w": "semester,",
-   "start_ms": 94188,
-   "end_ms": 94684,
+   "w": "join,",
+   "start_ms": 81284,
+   "end_ms": 81684,
    "p": 0.95
   },
   {
    "w": "and",
-   "start_ms": 94684,
-   "end_ms": 95036,
+   "start_ms": 81684,
+   "end_ms": 82036,
+   "p": 0.95
+  },
+  {
+   "w": "set",
+   "start_ms": 82036,
+   "end_ms": 82388,
+   "p": 0.95
+  },
+  {
+   "w": "up",
+   "start_ms": 82388,
+   "end_ms": 82716,
+   "p": 0.95
+  },
+  {
+   "w": "a",
+   "start_ms": 82716,
+   "end_ms": 83020,
+   "p": 0.95
+  },
+  {
+   "w": "cache",
+   "start_ms": 83020,
+   "end_ms": 83420,
+   "p": 0.95
+  },
+  {
+   "w": "for",
+   "start_ms": 83420,
+   "end_ms": 83772,
+   "p": 0.95
+  },
+  {
+   "w": "repeated",
+   "start_ms": 83772,
+   "end_ms": 84244,
+   "p": 0.95
+  },
+  {
+   "w": "searches.",
+   "start_ms": 84244,
+   "end_ms": 84740,
+   "p": 0.95
+  },
+  {
+   "w": "After",
+   "start_ms": 84920,
+   "end_ms": 85320,
+   "p": 0.95
+  },
+  {
+   "w": "each",
+   "start_ms": 85320,
+   "end_ms": 85696,
+   "p": 0.95
+  },
+  {
+   "w": "change",
+   "start_ms": 85696,
+   "end_ms": 86120,
    "p": 0.95
   },
   {
    "w": "I",
-   "start_ms": 95036,
-   "end_ms": 95340,
+   "start_ms": 86120,
+   "end_ms": 86424,
    "p": 0.95
   },
   {
-   "w": "learned",
-   "start_ms": 95340,
-   "end_ms": 95788,
+   "w": "ran",
+   "start_ms": 86424,
+   "end_ms": 86776,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 86776,
+   "end_ms": 87128,
+   "p": 0.95
+  },
+  {
+   "w": "load",
+   "start_ms": 87128,
+   "end_ms": 87504,
+   "p": 0.95
+  },
+  {
+   "w": "test",
+   "start_ms": 87504,
+   "end_ms": 87880,
+   "p": 0.95
+  },
+  {
+   "w": "again",
+   "start_ms": 87880,
+   "end_ms": 88280,
+   "p": 0.95
+  },
+  {
+   "w": "and",
+   "start_ms": 88280,
+   "end_ms": 88632,
+   "p": 0.95
+  },
+  {
+   "w": "shared",
+   "start_ms": 88632,
+   "end_ms": 89056,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 89056,
+   "end_ms": 89408,
+   "p": 0.95
+  },
+  {
+   "w": "numbers",
+   "start_ms": 89408,
+   "end_ms": 89856,
+   "p": 0.95
+  },
+  {
+   "w": "in",
+   "start_ms": 89856,
+   "end_ms": 90184,
+   "p": 0.95
+  },
+  {
+   "w": "our",
+   "start_ms": 90184,
+   "end_ms": 90536,
+   "p": 0.95
+  },
+  {
+   "w": "group",
+   "start_ms": 90536,
+   "end_ms": 90936,
+   "p": 0.95
+  },
+  {
+   "w": "chat,",
+   "start_ms": 90936,
+   "end_ms": 91336,
+   "p": 0.95
+  },
+  {
+   "w": "which",
+   "start_ms": 91336,
+   "end_ms": 91736,
+   "p": 0.95
+  },
+  {
+   "w": "helped",
+   "start_ms": 91736,
+   "end_ms": 92160,
+   "p": 0.95
+  },
+  {
+   "w": "everyone",
+   "start_ms": 92160,
+   "end_ms": 92632,
+   "p": 0.95
+  },
+  {
+   "w": "see",
+   "start_ms": 92632,
+   "end_ms": 92984,
+   "p": 0.95
+  },
+  {
+   "w": "what",
+   "start_ms": 92984,
+   "end_ms": 93360,
+   "p": 0.95
+  },
+  {
+   "w": "was",
+   "start_ms": 93360,
+   "end_ms": 93712,
+   "p": 0.95
+  },
+  {
+   "w": "left.",
+   "start_ms": 93712,
+   "end_ms": 94112,
+   "p": 0.95
+  },
+  {
+   "w": "I",
+   "start_ms": 94292,
+   "end_ms": 94596,
+   "p": 0.95
+  },
+  {
+   "w": "also",
+   "start_ms": 94596,
+   "end_ms": 94972,
+   "p": 0.95
+  },
+  {
+   "w": "paired",
+   "start_ms": 94972,
+   "end_ms": 95396,
+   "p": 0.95
+  },
+  {
+   "w": "with",
+   "start_ms": 95396,
+   "end_ms": 95772,
+   "p": 0.95
+  },
+  {
+   "w": "our",
+   "start_ms": 95772,
+   "end_ms": 96124,
+   "p": 0.95
+  },
+  {
+   "w": "frontend",
+   "start_ms": 96124,
+   "end_ms": 96596,
+   "p": 0.95
+  },
+  {
+   "w": "developer",
+   "start_ms": 96596,
+   "end_ms": 97092,
+   "p": 0.95
+  },
+  {
+   "w": "so",
+   "start_ms": 97092,
+   "end_ms": 97420,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 97420,
+   "end_ms": 97772,
+   "p": 0.95
+  },
+  {
+   "w": "app",
+   "start_ms": 97772,
+   "end_ms": 98124,
+   "p": 0.95
+  },
+  {
+   "w": "showed",
+   "start_ms": 98124,
+   "end_ms": 98548,
+   "p": 0.95
+  },
+  {
+   "w": "results",
+   "start_ms": 98548,
+   "end_ms": 98996,
+   "p": 0.95
+  },
+  {
+   "w": "while",
+   "start_ms": 98996,
+   "end_ms": 99396,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 99396,
+   "end_ms": 99748,
+   "p": 0.95
+  },
+  {
+   "w": "rest",
+   "start_ms": 99748,
+   "end_ms": 100124,
+   "p": 0.95
+  },
+  {
+   "w": "loaded.",
+   "start_ms": 100124,
+   "end_ms": 100572,
+   "p": 0.95
+  },
+  {
+   "w": "When",
+   "start_ms": 100752,
+   "end_ms": 101128,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 101128,
+   "end_ms": 101480,
+   "p": 0.95
+  },
+  {
+   "w": "cache",
+   "start_ms": 101480,
+   "end_ms": 101880,
+   "p": 0.95
+  },
+  {
+   "w": "returned",
+   "start_ms": 101880,
+   "end_ms": 102352,
+   "p": 0.95
+  },
+  {
+   "w": "stale",
+   "start_ms": 102352,
+   "end_ms": 102752,
+   "p": 0.95
+  },
+  {
+   "w": "results",
+   "start_ms": 102752,
+   "end_ms": 103200,
+   "p": 0.95
+  },
+  {
+   "w": "for",
+   "start_ms": 103200,
+   "end_ms": 103552,
+   "p": 0.95
+  },
+  {
+   "w": "one",
+   "start_ms": 103552,
+   "end_ms": 103904,
+   "p": 0.95
+  },
+  {
+   "w": "course,",
+   "start_ms": 103904,
+   "end_ms": 104352,
+   "p": 0.95
+  },
+  {
+   "w": "I",
+   "start_ms": 104352,
+   "end_ms": 104656,
+   "p": 0.95
+  },
+  {
+   "w": "traced",
+   "start_ms": 104656,
+   "end_ms": 105080,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 105080,
+   "end_ms": 105432,
+   "p": 0.95
+  },
+  {
+   "w": "bug",
+   "start_ms": 105432,
+   "end_ms": 105784,
    "p": 0.95
   },
   {
    "w": "to",
-   "start_ms": 95788,
-   "end_ms": 96116,
+   "start_ms": 105784,
+   "end_ms": 106112,
    "p": 0.95
   },
   {
-   "w": "profile",
-   "start_ms": 96116,
-   "end_ms": 96564,
+   "w": "a",
+   "start_ms": 106112,
+   "end_ms": 106416,
    "p": 0.95
   },
   {
-   "w": "before",
-   "start_ms": 96564,
-   "end_ms": 96988,
+   "w": "missing",
+   "start_ms": 106416,
+   "end_ms": 106864,
+   "p": 0.95
+  },
+  {
+   "w": "key",
+   "start_ms": 106864,
+   "end_ms": 107216,
+   "p": 0.95
+  },
+  {
+   "w": "and",
+   "start_ms": 107216,
+   "end_ms": 107568,
+   "p": 0.95
+  },
+  {
+   "w": "fixed",
+   "start_ms": 107568,
+   "end_ms": 107968,
+   "p": 0.95
+  },
+  {
+   "w": "it",
+   "start_ms": 107968,
+   "end_ms": 108296,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 108296,
+   "end_ms": 108648,
+   "p": 0.95
+  },
+  {
+   "w": "same",
+   "start_ms": 108648,
+   "end_ms": 109024,
+   "p": 0.95
+  },
+  {
+   "w": "evening.",
+   "start_ms": 109024,
+   "end_ms": 109496,
    "p": 0.95
   },
   {
    "w": "I",
-   "start_ms": 96988,
-   "end_ms": 97292,
+   "start_ms": 109676,
+   "end_ms": 109980,
+   "p": 0.95
+  },
+  {
+   "w": "rehearsed",
+   "start_ms": 109980,
+   "end_ms": 110476,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 110476,
+   "end_ms": 110828,
+   "p": 0.95
+  },
+  {
+   "w": "demo",
+   "start_ms": 110828,
+   "end_ms": 111204,
+   "p": 0.95
+  },
+  {
+   "w": "twice",
+   "start_ms": 111204,
+   "end_ms": 111604,
+   "p": 0.95
+  },
+  {
+   "w": "with",
+   "start_ms": 111604,
+   "end_ms": 111980,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 111980,
+   "end_ms": 112332,
+   "p": 0.95
+  },
+  {
+   "w": "full",
+   "start_ms": 112332,
+   "end_ms": 112708,
+   "p": 0.95
+  },
+  {
+   "w": "data",
+   "start_ms": 112708,
+   "end_ms": 113084,
+   "p": 0.95
+  },
+  {
+   "w": "set",
+   "start_ms": 113084,
+   "end_ms": 113436,
+   "p": 0.95
+  },
+  {
+   "w": "and",
+   "start_ms": 113436,
+   "end_ms": 113788,
+   "p": 0.95
+  },
+  {
+   "w": "wrote",
+   "start_ms": 113788,
+   "end_ms": 114188,
+   "p": 0.95
+  },
+  {
+   "w": "down",
+   "start_ms": 114188,
+   "end_ms": 114564,
+   "p": 0.95
+  },
+  {
+   "w": "a",
+   "start_ms": 114564,
+   "end_ms": 114868,
+   "p": 0.95
+  },
+  {
+   "w": "backup",
+   "start_ms": 114868,
+   "end_ms": 115292,
+   "p": 0.95
+  },
+  {
+   "w": "plan",
+   "start_ms": 115292,
+   "end_ms": 115668,
+   "p": 0.95
+  },
+  {
+   "w": "in",
+   "start_ms": 115668,
+   "end_ms": 115996,
+   "p": 0.95
+  },
+  {
+   "w": "case",
+   "start_ms": 115996,
+   "end_ms": 116372,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 116372,
+   "end_ms": 116724,
+   "p": 0.95
+  },
+  {
+   "w": "network",
+   "start_ms": 116724,
+   "end_ms": 117172,
+   "p": 0.95
+  },
+  {
+   "w": "went",
+   "start_ms": 117172,
+   "end_ms": 117548,
+   "p": 0.95
+  },
+  {
+   "w": "down.",
+   "start_ms": 117548,
+   "end_ms": 117948,
+   "p": 0.95
+  },
+  {
+   "w": "As",
+   "start_ms": 118128,
+   "end_ms": 118456,
+   "p": 0.95
+  },
+  {
+   "w": "a",
+   "start_ms": 118456,
+   "end_ms": 118760,
+   "p": 0.95
+  },
+  {
+   "w": "result,",
+   "start_ms": 118760,
+   "end_ms": 119208,
+   "p": 0.95
+  },
+  {
+   "w": "search",
+   "start_ms": 119208,
+   "end_ms": 119632,
+   "p": 0.95
+  },
+  {
+   "w": "time",
+   "start_ms": 119632,
+   "end_ms": 120008,
+   "p": 0.95
+  },
+  {
+   "w": "dropped",
+   "start_ms": 120008,
+   "end_ms": 120456,
+   "p": 0.95
+  },
+  {
+   "w": "from",
+   "start_ms": 120456,
+   "end_ms": 120832,
+   "p": 0.95
+  },
+  {
+   "w": "four",
+   "start_ms": 120832,
+   "end_ms": 121208,
+   "p": 0.95
+  },
+  {
+   "w": "seconds",
+   "start_ms": 121208,
+   "end_ms": 121656,
+   "p": 0.95
+  },
+  {
+   "w": "to",
+   "start_ms": 121656,
+   "end_ms": 121984,
+   "p": 0.95
+  },
+  {
+   "w": "300",
+   "start_ms": 121984,
+   "end_ms": 122336,
+   "p": 0.95
+  },
+  {
+   "w": "milliseconds,",
+   "start_ms": 122336,
+   "end_ms": 122856,
+   "p": 0.95
+  },
+  {
+   "w": "and",
+   "start_ms": 122856,
+   "end_ms": 123208,
+   "p": 0.95
+  },
+  {
+   "w": "we",
+   "start_ms": 123208,
+   "end_ms": 123536,
+   "p": 0.95
+  },
+  {
+   "w": "demoed",
+   "start_ms": 123536,
+   "end_ms": 123960,
+   "p": 0.95
+  },
+  {
+   "w": "on",
+   "start_ms": 123960,
+   "end_ms": 124288,
+   "p": 0.95
+  },
+  {
+   "w": "time.",
+   "start_ms": 124288,
+   "end_ms": 124688,
+   "p": 0.95
+  },
+  {
+   "w": "Our",
+   "start_ms": 124868,
+   "end_ms": 125220,
+   "p": 0.95
+  },
+  {
+   "w": "professor",
+   "start_ms": 125220,
+   "end_ms": 125716,
+   "p": 0.95
+  },
+  {
+   "w": "used",
+   "start_ms": 125716,
+   "end_ms": 126092,
+   "p": 0.95
+  },
+  {
+   "w": "our",
+   "start_ms": 126092,
+   "end_ms": 126444,
+   "p": 0.95
+  },
+  {
+   "w": "project",
+   "start_ms": 126444,
+   "end_ms": 126892,
+   "p": 0.95
+  },
+  {
+   "w": "as",
+   "start_ms": 126892,
+   "end_ms": 127220,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 127220,
+   "end_ms": 127572,
+   "p": 0.95
+  },
+  {
+   "w": "example",
+   "start_ms": 127572,
+   "end_ms": 128020,
+   "p": 0.95
+  },
+  {
+   "w": "for",
+   "start_ms": 128020,
+   "end_ms": 128372,
+   "p": 0.95
+  },
+  {
+   "w": "the",
+   "start_ms": 128372,
+   "end_ms": 128724,
+   "p": 0.95
+  },
+  {
+   "w": "next",
+   "start_ms": 128724,
+   "end_ms": 129100,
+   "p": 0.95
+  },
+  {
+   "w": "semester,",
+   "start_ms": 129100,
+   "end_ms": 129596,
+   "p": 0.95
+  },
+  {
+   "w": "and",
+   "start_ms": 129596,
+   "end_ms": 129948,
+   "p": 0.95
+  },
+  {
+   "w": "I",
+   "start_ms": 129948,
+   "end_ms": 130252,
+   "p": 0.95
+  },
+  {
+   "w": "learned",
+   "start_ms": 130252,
+   "end_ms": 130700,
+   "p": 0.95
+  },
+  {
+   "w": "to",
+   "start_ms": 130700,
+   "end_ms": 131028,
+   "p": 0.95
+  },
+  {
+   "w": "profile",
+   "start_ms": 131028,
+   "end_ms": 131476,
+   "p": 0.95
+  },
+  {
+   "w": "before",
+   "start_ms": 131476,
+   "end_ms": 131900,
+   "p": 0.95
+  },
+  {
+   "w": "I",
+   "start_ms": 131900,
+   "end_ms": 132204,
    "p": 0.95
   },
   {
    "w": "optimize.",
-   "start_ms": 97292,
-   "end_ms": 97788,
+   "start_ms": 132204,
+   "end_ms": 132700,
    "p": 0.95
   }
  ]
