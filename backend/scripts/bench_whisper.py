@@ -29,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from make_audio import fixture_text, speak
+from make_audio import FIXTURES, fixture_text, speak
 
 from starlight.core import AudioClip
 from starlight.lexicon import tokens
@@ -91,7 +91,7 @@ def main() -> None:
             clips.append((f"synthetic {secs}s", path, text))
     if not clips:
         ap.error("give audio files or --synthetic")
-    warm = speak("Warming up the model.", Path(tmp.name) / "warm.webm")
+    warm = FIXTURES / "audio" / "synthetic" / "short_answer.webm"
 
     rows = []
     for name in args.models:

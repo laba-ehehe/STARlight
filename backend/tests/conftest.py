@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 import pytest
 from helpers import KNOWLEDGE
 
@@ -18,7 +20,14 @@ def engine(kb) -> InferenceEngine:
 
 @pytest.fixture(scope="session")
 def nlp():
-    """spaCy en_core_web_md; tests that need it are skipped when it is not installed."""
+    """spaCy en_core_web_md; tests that need it are skipped when it is not installed.
+
+    CI installs it, so there a missing model is an error instead of a silent skip.
+    """
+    if os.environ.get("CI"):
+        import spacy
+
+        return spacy.load("en_core_web_md")
     spacy = pytest.importorskip("spacy")
     try:
         return spacy.load("en_core_web_md")
