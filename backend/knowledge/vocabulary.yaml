@@ -83,6 +83,7 @@ predicates:
 
   # ---- ratings (rating group): level is strong | adequate | needs-work
   RATING:              {args: [qid, criterion, level], producer: rules}
+  NO-EXAMPLE:          {args: [qid], producer: rules}
 
   # ---- feedback bookkeeping
   ISSUE:               {args: [qid, criterion, kind], producer: rules}

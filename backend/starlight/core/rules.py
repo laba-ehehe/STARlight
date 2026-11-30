@@ -164,6 +164,7 @@ class Failure:
     blocking: Fact | None = None
     strength: float | None = None
     bindings: Mapping[str, Any] = field(default_factory=dict)
+    all_blocking: tuple[Fact, ...] = ()    # every fact that broke a `not` condition
 
     def to_dict(self) -> dict:
         return {
@@ -295,9 +296,11 @@ class Rule:
             return
         cond = self.conditions[i]
 
-        def fail(reason: str, blocking: Fact | None = None) -> None:
+        def fail(reason: str, blocking: Fact | None = None,
+                 all_blocking: tuple[Fact, ...] = ()) -> None:
             if on_fail:
-                on_fail(Failure(self.id, i, cond.describe(b), reason, blocking, bindings=b))
+                on_fail(Failure(self.id, i, cond.describe(b), reason, blocking, bindings=b,
+                                all_blocking=all_blocking))
 
         def go_on(b2: Bindings, acc2: _Acc = acc) -> Iterator[Match]:
             return self._walk(i + 1, b2, acc2, wm, fuzzy_vars, on_fail)
@@ -316,7 +319,8 @@ class Rule:
             case "not":
                 found = wm.query(cond.pattern, b)
                 if found:
-                    fail(f"found {found[0][0]}", blocking=found[0][0])
+                    fail("found " + ", ".join(str(f) for f, _ in found), blocking=found[0][0],
+                         all_blocking=tuple(f for f, _ in found))
                 else:
                     yield from go_on(b)
             case "test":

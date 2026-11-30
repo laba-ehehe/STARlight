@@ -245,6 +245,8 @@ def test_weak_answer_ratings(kb):
 def test_off_topic_and_unfinished_example(kb):
     _, r = ratings(kb, answer(relevance=0.1, result=False))
     assert r["relevance"] == "needs-work"        # R46
+    assert r["examples"] == "needs-work"         # R54b, R50e: no example on the topic
+    _, r = ratings(kb, answer(result=False))
     assert r["examples"] == "adequate"           # R50d: no issue, but no result
 
 
