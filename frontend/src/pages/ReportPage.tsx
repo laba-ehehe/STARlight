@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { ApiError, endSession, getReport } from "../api/client";
-import type { Criterion, Report } from "../api/types";
+import { ApiError, deleteSession, endSession, getReport } from "../api/client";
+import type { Report } from "../api/types";
 import { go } from "../App";
+import { clock } from "../live/timer";
+import { FeedbackRow, QuestionReport } from "../report/QuestionReport";
 
-const CRITERIA: Criterion[] = ["relevance", "clarity", "organization", "examples"];
 const POLL_MS = 2_000;
 
-/** First version: ratings and feedback. Replay and explanations come next. */
 export function ReportPage({ sid }: { sid: string }) {
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState<Error | null>(null);
@@ -61,41 +61,92 @@ export function ReportPage({ sid }: { sid: string }) {
         </div>
       </div>
     );
-  if (!report) return <p className="muted">Preparing your report …</p>;
+  if (!report)
+    return (
+      <p className="muted" aria-live="polite">
+        Preparing your report … this takes up to a minute per answer.
+      </p>
+    );
 
+  return <ReportView report={report} />;
+}
+
+function ReportView({ report }: { report: Report }) {
+  const s = report.session;
+  const answered = s.questions.filter((q) => q.answers.length > 0);
+  const skipped = s.questions.filter((q) => q.answers.length === 0);
   return (
     <div className="stack">
-      <h1>Your report</h1>
-      {report.session.patterns.map((p, i) => (
-        <p key={i} className="card">
-          {p.text}
+      <div>
+        <h1>Your report</h1>
+        <p className="muted">
+          {new Date(s.created_at).toLocaleString()}, {s.format} format, {clock(s.elapsed_ms)} of{" "}
+          {s.duration_min} minutes
         </p>
+      </div>
+      <div className="row">
+        <a className="button secondary" href={`/sessions/${s.id}/description.json`} download>
+          Download JSON
+        </a>
+        <a className="button secondary" href={`/sessions/${s.id}/description.xml`} download>
+          Download XML
+        </a>
+        <DeleteSession sid={s.id} />
+      </div>
+      {s.patterns.length > 0 && (
+        <section className="card stack">
+          <h2>Across the session</h2>
+          <ul className="feedback">
+            {s.patterns.map((p, i) => (
+              <FeedbackRow key={i} item={p} />
+            ))}
+          </ul>
+        </section>
+      )}
+      {answered.map((q) => (
+        <QuestionReport key={q.id} question={q} />
       ))}
-      {report.session.questions
-        .filter((q) => q.answers.length > 0)
-        .map((q) => (
-          <section key={q.id} className="card stack">
-            <h2>{q.text}</h2>
-            <div className="ratings">
-              {CRITERIA.map((c) => (
-                <div key={c}>
-                  <span className="muted">{c}</span>
-                  <strong className={`level ${q.ratings?.[c] ?? ""}`}>
-                    {q.ratings?.[c]?.replace("-", " ") ?? "not rated"}
-                  </strong>
-                </div>
-              ))}
-            </div>
-            <ul className="feedback">
-              {q.feedback?.map((f, i) => (
-                <li key={i} className={f.polarity}>
-                  {f.text}
-                  {f.tip && <p className="muted">Try this: {f.tip}</p>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      {skipped.length > 0 && (
+        <section className="card">
+          <h2>Not reached</h2>
+          <ul>
+            {skipped.map((q) => (
+              <li key={q.id}>{q.text}</li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
+  );
+}
+
+function DeleteSession({ sid }: { sid: string }) {
+  const [asking, setAsking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  async function remove() {
+    try {
+      await deleteSession(sid);
+      go(null);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+  if (!asking)
+    return (
+      <button className="link" onClick={() => setAsking(true)}>
+        Delete this session
+      </button>
+    );
+  return (
+    <span className="confirm">
+      Delete the report and the recordings?
+      <button className="danger" onClick={remove}>
+        Delete
+      </button>
+      <button className="secondary" onClick={() => setAsking(false)}>
+        Keep
+      </button>
+      {error && <span className="error">{error}</span>}
+    </span>
   );
 }
