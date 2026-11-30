@@ -4,6 +4,11 @@ Every change to a rule, threshold, fuzzy set, lexicon or question goes here: wha
 
 Rule status: `hypothesis` (drafted from coaching practice) → `team-reviewed` → `confirmed` / `revised` / `rejected` after expert review.
 
+## 2026-11-29 — M1 and planner
+
+- **JD cues** match spaCy lemmas and -ing forms ("debugging" → debug), so no lexicon change was needed. The five job-description fixtures are written by us, not real postings.
+- **Planner tie-break:** competencies at the same level are taken in the order the rules targeted them, so R21's defaults come before R24's fill-ins.
+
 ## 2026-11-29 — M7: ratings
 
 - **R54a–d, R50e (new), R50a/b/d (changed):** a one-sentence, off-topic, hypothetical or generic answer has no real example, so `examples` is needs-work. Before, such an answer could be adequate because it had at most one `examples` issue. This follows the plan's R50 ("real example + ownership + result … / fewer").

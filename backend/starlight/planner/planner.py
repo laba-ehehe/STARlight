@@ -84,8 +84,10 @@ class SessionPlanner:
         academic = wm.get("PREFER-EXAMPLES", "academic") is not None
 
         def order(c: str) -> tuple:
-            # Least used first, then HIGH, then most mentioned (R23), then bank order.
-            return planned.count(c), level[c], -cues.count(c), self.bank.competencies.index(c)
+            # Least used first, then HIGH, then most mentioned (R23), then the order in
+            # which the rules targeted them (R21's defaults before R24's fill-ins).
+            targeted = wm.timestamp(target_fact(engine, c))
+            return planned.count(c), level[c], -cues.count(c), targeted
 
         for c in sorted((c for c in level if c not in blocked), key=order):
             options = [q for q in self.bank.find(c, interview_format, used)

@@ -144,6 +144,10 @@ class Cue:
     start: int   # character offsets in the document text
     end: int
 
+    def to_dict(self) -> dict:
+        return {"competency": self.competency, "cue": self.cue, "matched": self.matched,
+                "start": self.start, "end": self.end}
+
 
 class TextDocument(MediaObject):
     """A job description (pasted text or PDF) or a question text."""

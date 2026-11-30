@@ -70,7 +70,7 @@ def test_most_mentioned_competency_wins_when_there_is_one_slot(kb):
 
 def test_vague_job_description_uses_the_default_competencies(kb):
     _, p = plan(kb, minutes=23)
-    assert [q.competency for q in p.questions] == ["teamwork", "challenges", "problem-solving"]
+    assert [q.competency for q in p.questions] == ["teamwork", "problem-solving", "challenges"]
     assert all(q.reason.startswith("R21: ") for q in p.questions)
 
 
