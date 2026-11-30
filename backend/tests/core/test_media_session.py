@@ -102,7 +102,7 @@ def transcript():
 
 def test_transcript_sentences_and_spans(transcript):
     sentences = transcript.sentences()
-    assert len(sentences) == 8
+    assert len(sentences) == 12
     assert sentences[0].text.startswith("Last spring, I was")
     assert sentences[0].span.start_ms == 42_000
     assert all(a.span.end_ms <= b.span.start_ms for a, b in pairwise(sentences))

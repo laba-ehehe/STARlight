@@ -356,3 +356,12 @@ conditional_markers:
   - should
   - might
   - I'd probably
+
+# M5 RELEVANCE (R10): words an answer about this competency tends to use, on top of the
+# `competencies` cues (which are job-description language). Matched on lemmas.
+relevance_cues:
+  teamwork: [group, partner, member, classmate, together, help, pair, split, share, support]
+  leadership: [president, captain, organize, propose, assign, plan, recruit, train, decide, convince, run]
+  conflict: [argue, disagree, argument, apologize, listen, angry, upset, complain, complaint, frustrated, calm, agree]
+  challenges: [fail, failure, struggle, difficult, hard, mistake, setback, learn, new, stress, behind, late]
+  problem-solving: [problem, issue, bug, fix, find, test, cause, error, solution, automate, wrong, compare]
