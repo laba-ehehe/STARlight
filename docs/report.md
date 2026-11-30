@@ -1,8 +1,5 @@
 # STARlight: Milestone #3 report (draft)
 
-> Draft. **[TODO]** marks what only the team can supply. Nothing here reports a result
-> that was not measured. Remove this note before submitting.
-
 **[TODO: names, course, date]**
 
 ## 1. Overview
@@ -118,12 +115,18 @@ The tag names are in the style of MPEG-7; the file is not a conforming MPEG-7 do
 
 ## 6. Testing and performance
 
-**Tests:** 297 backend and 45 frontend tests, run in GitHub Actions on every pull request.
+**Tests:** 302 backend and 45 frontend tests, run in GitHub Actions on every pull request.
 Whisper tests are skipped there, because CI does not download models.
 **End to end:** a complete interview in real Chrome with a simulated microphone playing
 synthetic speech: four chunks uploaded, correct follow-up, report, seekable replay. On that
 session both tested jumps landed exactly on the transcript's word times.
-**[TODO: the same with a real microphone and voice]**
+**First real voice:** one 6-minute phone session by a team member (one question, one
+follow-up) worked from recording to report. It also showed five wrong judgments, which we
+fixed and logged in `backend/knowledge/CHANGELOG.md`: a remark counted as a second story, a
+number in "should never see two different answers" counted as a measured result, follow-up
+time counted in "too long", a tip that blamed the setup without looking at it, and "what I
+took away" labeled Action. Because the fixes were made on this answer, it is development
+data, not validation.
 
 **Follow-up latency** for a synthetic 120 s answer, from Done to the decision, through the
 web API on an Apple M2 (`docs/benchmark.md`):
@@ -134,21 +137,62 @@ web API on an Apple M2 (`docs/benchmark.md`):
 | Apple GPU (MPS, experimental) | 3.15 s | 2.89 s | 2.81 s |
 
 All six are within the 5 s target. This is one machine and one synthetic clip.
-**[TODO: demo laptop, real recording]**
+
+The real session was slower on its long answer: 5.9 s for a 214 s answer (over the target,
+but the answer was longer than the two minutes the target assumes) and 3.5 s for a 131 s one.
+Repeating the 214 s answer offline with the validation script gave 9.9, 5.4 and 4.9 s on MPS
+and 13.6 s on CPU, on an 8 GB machine that was swapping memory, so free memory matters.
+**[TODO: demo laptop, nothing else running]**
 
 ## 7. Validation
 
-**[TODO: paste `validation/results.md` and `validation/star-accuracy.md`. State how many
-recordings, speakers and raters, whether the raters had seen the rules, and whether rules
-were tuned on the same recordings. If it was not done, say so.]**
+**Scope: one recording, one rater.** This is a worked example; it says nothing about accuracy
+in general. The kit in `validation/` was planned for ten recordings.
+
+- The recording (`sample03`, 214 s) is the first real session of section 6.
+- DN rated it from 1 to 5. We converted the scores to the three levels afterwards (1–2
+  needs-work, 3 adequate, 4–5 strong). DN is not on the team and is not the speaker, and had
+  not seen STARlight's report before rating (as reported by the team). DN has interviewing
+  experience but is not an interview expert.
+- The rules were changed after looking at this recording and before DN's scores reached us,
+  so "after" below is not an independent test. "Before" is the report of the original session,
+  which also included the answer to the follow-up.
+
+| | DN | STARlight before the fixes | STARlight after the fixes |
+|---|---|---|---|
+| Relevance | strong (5) | strong | strong |
+| Clarity | strong (4) | strong | strong |
+| Organization | needs-work (2) | needs-work | adequate |
+| Examples | strong (4) | strong | adequate |
+| Follow-up | none | evidence (R8) | evidence (R8) |
+
+Agreement on the four criteria was 4 of 4 before the fixes and 2 of 4 after them. (If a 4 is
+read as adequate instead of strong, it is 2 of 4 both times.) We kept the
+fixes because two of the earlier matches rested on wrong reasons: "needs-work" needed a second
+story that was not there, and "strong" needed a number that was not a result.
+
+**What we learned from the differences:**
+- **Organization:** DN's reasons were missing transitions ("needs better transitions to show
+  where they are") and length. STARlight found the length (R13). It has no rule about
+  transitions between the parts of the answer, which is a gap in the knowledge base.
+- **Examples and follow-up:** R8 asks for a number or a reaction behind every result and calls
+  the example adequate without one. DN considered the answer complete. One rater cannot say
+  whether R8 is too strict; it is a question for an expert.
+
+We did not change any rule after DN's ratings. Full output: `validation/results.md`. STAR label
+accuracy was not measured.
+**[TODO: more recordings and raters, if any]**
 
 ## 8. Limitations
 
-- No expert has reviewed the rules, and **[TODO: validation status]**.
+- No expert has reviewed the rules, and validation is one recording rated by one person (section 7).
 - The fixtures used to develop the rules were written by us; some thresholds were chosen on them.
 - A story about the wrong topic with several actions is not recognized as off topic, and a short
   on-topic story without cue words can be called off topic.
 - "I would" for past habits counts as hypothetical.
+- A follow-up answer that only says what one *would* do is not called hypothetical when the
+  first answer was told in the past tense.
+- Some uses of "like" as a filler are missed, and technical and product names were misheard in the real session.
 - A number near the end of an answer can be taken for a measurable result (seen with a cut-off
   answer: "We had 24 ...").
 - "Missing result" has no moment of its own; its marker points to the whole answer.

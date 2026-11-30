@@ -10,7 +10,7 @@ from typing import Any
 
 from ..core import Sentence, TimeSpan, Transcript
 from ..lexicon import Lexicon, PhraseMatch, tokens
-from .star import Segment, StarSegmenter, action_verbs, is_number
+from .star import Segment, StarSegmenter, action_verbs, is_number, unreal
 
 NO_I = 99                      # PRONOUN-RATIO when "we" is said and "I" never is
 OPENING_SHARE = 0.2            # R5 looks at the first 20 % of the words
@@ -75,13 +75,14 @@ class ContentAnalyzer:
         return _count(self.in_label(label)) / total if total else 0.0
 
     def story_count(self) -> int:
-        """A new story starts at a Situation that comes after an Action or Result."""
+        """A new story starts at a Situation that comes after an Action or Result and says
+        when or where it happened ("it was hard at first" only adds to the same story)."""
         stories, told = 0, False
         for seg in self.segments:
             if seg.label == "situation":
-                if stories == 0 or told:
+                if stories == 0 or (told and seg.sets_scene):
                     stories += 1
-                told = False
+                    told = False
             elif seg.label in {"action", "result"}:
                 told = True
         return stories
@@ -166,7 +167,7 @@ class ContentAnalyzer:
         result = {s.span for s in self.in_label("result")}
         out = []
         for s, doc in zip(self.sentences, self._docs, strict=True):
-            if s.span in result:
+            if s.span in result and not unreal(doc):
                 out += [Evidence(e.text, _char_span(s, e.start_char, e.end_char))
                         for e in doc.ents if is_number(e) and e.text.lower() != "one"]
         return out

@@ -28,6 +28,7 @@ MIN_SCORE = 0.75           # position alone, or one weak grammar feature, is not
 
 _NUMBER_ENTS = {"CARDINAL", "PERCENT", "MONEY", "TIME", "QUANTITY"}
 _FIRST_PERSON = {"i", "we"}
+_UNREAL = {"would", "should", "'d", "’d"}
 _STATIVE = {"be", "have", "need", "want", "like", "know", "think", "feel", "enjoy", "love",
             "believe", "hope", "learn"}     # learning is reflection: a result, not an action
 
@@ -39,6 +40,7 @@ class SentenceLabel:
     scores: dict[str, float]
     evidence: tuple[str, ...]       # why: "situation: cue 'last year'", "action: I wrote"
     turn: int = 0
+    sets_scene: bool = False        # says when or where, not only that something "was hard"
 
 
 @dataclass(frozen=True)
@@ -48,6 +50,7 @@ class Segment:
     label: str
     index: int
     sentences: tuple[Sentence, ...]
+    sets_scene: bool = False
 
     @property
     def span(self) -> TimeSpan:
@@ -79,7 +82,8 @@ class StarSegmenter:
 
         def close() -> None:
             if group and group[0].label:
-                out.append(Segment(group[0].label, len(out), tuple(g.sentence for g in group)))
+                out.append(Segment(group[0].label, len(out), tuple(g.sentence for g in group),
+                                   any(g.sets_scene for g in group)))
             group.clear()
 
         for item in self.label_sentences():
@@ -99,9 +103,11 @@ class StarSegmenter:
             scores[label] += points
             why.append(f"{label}: {reason}")
 
+        sets_scene = False
         for label in LABELS:
             for m in self.lexicon.find(sentence.words, "star_cues", label)[:MAX_CUES]:
                 add(label, CUE, f"cue '{m.phrase}'")
+                sets_scene |= label == "situation"
 
         doc = self.nlp(sentence.text)
         verbs = action_verbs(doc)
@@ -113,7 +119,8 @@ class StarSegmenter:
             add("situation", STATE, "past state")
         if any(e.label_ == "DATE" and e.start <= 1 for e in doc.ents):
             add("situation", OPENING_TIME, "opens with a time")
-        if n < 3 or k >= n / 2:
+            sets_scene = True
+        if (n < 3 or k >= n / 2) and not unreal(doc):
             number = next((e.text for e in doc.ents if is_number(e)), None)
             if number:
                 add("result", NUMBER, f"number '{number}'")
@@ -129,7 +136,7 @@ class StarSegmenter:
 
         best = max(LABELS, key=lambda label: scores[label])
         return SentenceLabel(sentence, best if scores[best] >= MIN_SCORE else None,
-                             scores, tuple(why), turn)
+                             scores, tuple(why), turn, sets_scene)
 
 
 # -------------------------------------------------------------------- grammar
@@ -175,6 +182,12 @@ def past_state(doc: Any) -> bool:
                                       for c in root.children):
             return True
     return False
+
+
+def unreal(doc: Any) -> bool:
+    """The main clause says what would or should happen, so a number in it is no outcome."""
+    return any(c.dep_ == "aux" and c.tag_ == "MD" and c.lower_ in _UNREAL
+               for root in doc if root.dep_ == "ROOT" for c in root.children)
 
 
 def _conditional(verb: Any) -> bool:

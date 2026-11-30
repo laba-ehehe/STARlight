@@ -122,7 +122,11 @@ export function Replay({
                 aria-label={`Play ${LABELS[s.label] ?? s.label} at ${clock(s.span.start_ms - offset)}`}
                 onClick={() => seek(s.span.start_ms)}
               >
-                <span>{LABELS[s.label] ?? s.label}</span>
+                <span>
+                  {(s.span.end_ms - s.span.start_ms) / duration < 0.1
+                    ? (LABELS[s.label] ?? s.label)[0]
+                    : (LABELS[s.label] ?? s.label)}
+                </span>
               </button>
             ))}
           </div>

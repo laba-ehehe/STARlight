@@ -224,6 +224,9 @@ star_cues:
     - which led to
     - that meant
     - I learned
+    - I took away
+    - my takeaway
+    - the takeaway
     - my manager
     - the client
 
@@ -330,6 +333,9 @@ negative_outcomes:
 # M5 → REFLECTION (R32, R36)
 reflection:
   - I learned
+  - I took away
+  - my takeaway
+  - the takeaway
   - I realized
   - lesson
   - taught me

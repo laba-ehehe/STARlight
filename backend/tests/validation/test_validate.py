@@ -136,6 +136,16 @@ def test_compare(root):
     assert "rough indication" in text
 
 
+def test_compare_names_the_recordings_rules_were_tuned_on(root):
+    path = root / "samples.yaml"
+    path.write_text(path.read_text().replace("id: s1,", "id: s1, tuned_on: true,"))
+    system(root, {"s2": ((S, S, S, S, "none"), 1_000)})
+    rate(root, "AB", {"s2": (S, S, S, S, "none")})
+    assert "independent test" not in v.compare(root)            # s1 is not in the results
+    system(root, {"s1": ((S, S, S, S, "none"), 1_000), "s2": ((S, S, S, S, "none"), 1_000)})
+    assert "looking at s1, so agreement on it is not an independent test" in v.compare(root)
+
+
 def test_compare_leaves_out_missing_system_ratings(root):
     system(root, {"s1": (("", "", N, A, "expand"), 2_000)})
     rate(root, "AB", {"s1": (N, N, N, A, "expand")})
