@@ -617,19 +617,22 @@ rules:
     priority: 20
     status: hypothesis
     source: Milestone 2 draft
-    description: The answer duration is LONG.
+    description: The duration of the answer, without follow-up answers, is LONG.
     if:
       - fact: [ANSWER, ?a]
-      - fact: [ANSWER-DURATION, ?a, ?seconds]
+      - fact: [MAIN-DURATION, ?a, ?seconds]
+        as: ?main
       - fuzzy: [?seconds, answer_duration, LONG]
     then:
       - assert: [TOO-LONG, ?a]
+        span: [?main]
       - assert: [ISSUE, ?a, organization, too-long]
+        span: [?main]
     feedback:
       criterion: organization
       polarity: negative
       text: The answer runs long.
-      tip: Tighten the Situation to two sentences; the marked part is where the setup ran long.
+      tip: Aim for about 90 seconds to 2.5 minutes; keep the Situation to two sentences and cut steps that did not change the outcome.
 
   - id: R14a
     name: fast-pace
@@ -778,11 +781,11 @@ rules:
     priority: 15
     status: hypothesis
     source: PLAN §6 draft
-    description: The answer duration is IDEAL.
+    description: The duration of the answer, without follow-up answers, is IDEAL.
     if:
       - fact: [ANSWER, ?a]
+      - fact: [MAIN-DURATION, ?a, ?s]
         as: ?answer
-      - fact: [ANSWER-DURATION, ?a, ?s]
       - fuzzy: [?s, answer_duration, IDEAL]
     then:
       - assert: [STRENGTH, ?a, organization, good-length]

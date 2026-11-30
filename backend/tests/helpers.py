@@ -39,6 +39,7 @@ def answer_facts(qid: str = "q1", start: int = 10_000, **overrides) -> list[Fact
     facts = [
         Fact.of("ANSWER", qid, span=whole, source="M4"),
         Fact.of("ANSWER-DURATION", qid, overrides.get("seconds", 100), span=whole, source="M4"),
+        Fact.of("MAIN-DURATION", qid, overrides.get("seconds", 100), span=whole, source="M4"),
         Fact.of("PACE", qid, overrides.get("wpm", 145), span=whole, source="M4"),
         Fact.of("FILLER-RATE", qid, overrides.get("filler_rate", 1.0), source="M4"),
         Fact.of("CONTEXT-IN-OPENING", qid, overrides.get("context", "yes"), span=seg(0),

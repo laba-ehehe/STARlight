@@ -118,12 +118,18 @@ The tag names are in the style of MPEG-7; the file is not a conforming MPEG-7 do
 
 ## 6. Testing and performance
 
-**Tests:** 297 backend and 45 frontend tests, run in GitHub Actions on every pull request.
+**Tests:** 302 backend and 45 frontend tests, run in GitHub Actions on every pull request.
 Whisper tests are skipped there, because CI does not download models.
 **End to end:** a complete interview in real Chrome with a simulated microphone playing
 synthetic speech: four chunks uploaded, correct follow-up, report, seekable replay. On that
 session both tested jumps landed exactly on the transcript's word times.
-**[TODO: the same with a real microphone and voice]**
+**First real voice:** one 6-minute phone session by a team member (one question, one
+follow-up) worked from recording to report. It also showed five wrong judgments, which we
+fixed and logged in `backend/knowledge/CHANGELOG.md`: a remark counted as a second story, a
+number in "should never see two different answers" counted as a measured result, follow-up
+time counted in "too long", a tip that blamed the setup without looking at it, and "what I
+took away" labeled Action. Because the fixes were made on this answer, it is development
+data, not validation.
 
 **Follow-up latency** for a synthetic 120 s answer, from Done to the decision, through the
 web API on an Apple M2 (`docs/benchmark.md`):
@@ -134,7 +140,12 @@ web API on an Apple M2 (`docs/benchmark.md`):
 | Apple GPU (MPS, experimental) | 3.15 s | 2.89 s | 2.81 s |
 
 All six are within the 5 s target. This is one machine and one synthetic clip.
-**[TODO: demo laptop, real recording]**
+
+The real session was slower on its long answer: 5.9 s for a 214 s answer (over the target,
+but the answer was longer than the two minutes the target assumes) and 3.5 s for a 131 s one.
+Repeating the 214 s answer offline with the validation script gave 9.9, 5.4 and 4.9 s on MPS
+and 13.6 s on CPU, on an 8 GB machine that was swapping memory, so free memory matters.
+**[TODO: demo laptop, nothing else running]**
 
 ## 7. Validation
 
@@ -149,6 +160,9 @@ were tuned on the same recordings. If it was not done, say so.]**
 - A story about the wrong topic with several actions is not recognized as off topic, and a short
   on-topic story without cue words can be called off topic.
 - "I would" for past habits counts as hypothetical.
+- A follow-up answer that only says what one *would* do is not called hypothetical when the
+  first answer was told in the past tense.
+- Some uses of "like" as a filler are missed, and technical and product names were misheard in the real session.
 - A number near the end of an answer can be taken for a measurable result (seen with a cut-off
   answer: "We had 24 ...").
 - "Missing result" has no moment of its own; its marker points to the whole answer.

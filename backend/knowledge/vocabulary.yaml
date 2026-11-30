@@ -31,6 +31,7 @@ predicates:
   # ---- speech facts (M4 Speech Processor); one answer = all turns of a question
   ANSWER:              {args: [qid], producer: M4}
   ANSWER-DURATION:     {args: [qid, seconds], producer: M4}
+  MAIN-DURATION:       {args: [qid, seconds], producer: M4}   # without follow-up answers
   WORD-COUNT:          {args: [qid, n], producer: M4}
   PACE:                {args: [qid, wpm], producer: M4}
   FILLER:              {args: [qid, word, at_ms], producer: M4}

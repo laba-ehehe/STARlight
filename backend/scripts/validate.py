@@ -205,6 +205,11 @@ def compare(root: Path) -> str:
              f"{len(system)} recordings, {len(raters)} rater(s): "
              + ", ".join(f"{name} rated {len(rows)}" for name, rows in raters.items()) + ".", ""]
 
+    tuned = [s["id"] for s in load_samples(root) if s.get("tuned_on") and s["id"] in system]
+    if tuned:
+        lines += [(f"Rules were changed after looking at {', '.join(tuned)}, so agreement on "
+                   f"{'it' if len(tuned) == 1 else 'them'} is not an independent test."), ""]
+
     def table(title: str, pairs: dict[str, list[tuple[str, str]]]) -> list[str]:
         out = [f"## {title}", "", "| Criterion | n | Exact agreement | Weighted kappa |",
                "|---|---:|---:|---:|"]

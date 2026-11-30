@@ -16,7 +16,7 @@ MIN_WORDS_FOR_PACE = 10     # pace is meaningless for a handful of words
 def speech_facts(qid: str, turns: Transcript | Sequence[Transcript],
                  lexicon: Lexicon | None = None, nlp: Any = None,
                  analyzer: DeliveryAnalyzer | None = None) -> list[Fact]:
-    """ANSWER, ANSWER-DURATION, WORD-COUNT, PACE, FILLER, FILLER-RATE and LONG-PAUSE facts.
+    """ANSWER, ANSWER-DURATION, MAIN-DURATION, WORD-COUNT, PACE, FILLER, FILLER-RATE and LONG-PAUSE facts.
 
     turns: every recorded turn of the question (main answer + follow-up answers).
     """
@@ -31,6 +31,9 @@ def speech_facts(qid: str, turns: Transcript | Sequence[Transcript],
         fact("ANSWER-DURATION", qid, round(d.duration_ms() / 1000, 1)),
         fact("WORD-COUNT", qid, d.word_count()),
     ]
+    if main := d.main_turn():
+        facts.append(fact("MAIN-DURATION", qid, round((main.end_ms - main.start_ms) / 1000, 1),
+                          span=main))
     if d.word_count() >= MIN_WORDS_FOR_PACE:
         facts.append(fact("PACE", qid, round(d.pace_wpm())))
     fillers = d.filler_events()

@@ -98,6 +98,7 @@ def test_speech_facts(delivery):
     text = [str(f) for f in facts]
     assert text[:3] == ["(ANSWER q1)", f"(ANSWER-DURATION q1 {delivery.duration_ms() / 1000:.1f})",
                         "(WORD-COUNT q1 23)"]
+    assert any(f.pred == "MAIN-DURATION" for f in facts)
     assert sum(t.startswith("(FILLER q1") for t in text) == 4
     assert sum(t.startswith("(LONG-PAUSE") for t in text) == 2
     assert all(f.source == "M4" for f in facts)
@@ -105,6 +106,23 @@ def test_speech_facts(delivery):
     assert answer.span == delivery.span
     [um] = [f for f in facts if f.pred == "FILLER" and f.args[1] == "um"]
     assert um.span.start_ms == 1_000 and um.args[2] == 1_000
+
+
+def test_follow_up_answer_does_not_make_the_answer_too_long(kb):
+    main = spoken("word " * 300)
+    follow = spoken("word " * 200, offset_ms=main.words[-1].end_ms + 5_000)
+
+    def too_long(turns):
+        engine = InferenceEngine(kb)
+        engine.wm.assert_all(speech_facts("q1", turns))
+        engine.forward_chain("delivery")
+        return engine.wm.first(("ISSUE", "q1", "organization", "too-long"))
+
+    total = sum(t.words[-1].end_ms - t.words[0].start_ms for t in (main, follow))
+    assert total > 180_000 and too_long([main, follow]) is None
+    long = spoken("word " * 700)
+    issue = too_long([long, follow])
+    assert issue.span.end_ms == long.words[-1].end_ms
 
 
 def test_no_pace_fact_for_a_few_words():

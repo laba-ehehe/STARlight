@@ -2,10 +2,11 @@
 # what each answer was meant to show.
 # Record with Chrome, save as validation/audio/<id>.webm (also .ogg, .m4a, .mp4, .wav).
 # question: an id from backend/knowledge/questions.yaml
+# tuned_on: rules were changed after looking at this recording; results.md says so.
 samples:
   - {id: sample01, question: tw1, design: "Strong, full STAR, with numbers (about 120 s)"}
   - {id: sample02, question: tw3, design: "No result"}
-  - {id: sample03, question: ps1, design: "Result, but no evidence for it"}
+  - {id: sample03, question: ps1, design: "Result, but no evidence for it", tuned_on: true}
   - {id: sample04, question: tw2, design: "Says 'we' throughout"}
   - {id: sample05, question: cf1, design: "Hypothetical: 'I would ...'"}
   - {id: sample06, question: ld1, design: "Off topic"}

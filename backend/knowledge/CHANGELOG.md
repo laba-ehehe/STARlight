@@ -4,6 +4,17 @@ Every change to a rule, threshold, fuzzy set, lexicon or question goes here: wha
 
 Rule status: `hypothesis` (drafted from coaching practice) → `team-reviewed` → `confirmed` / `revised` / `rejected` after expert review.
 
+## 2026-11-29 — First interview with a real voice
+
+One 6-minute phone session by a team member (214 s answer plus a 131 s follow-up answer). It showed five wrong judgments. All five were fixed on this one answer, so it is development data, not validation data. The transcript is not in the repository.
+
+- **STORY-COUNT (R33):** "it was really hard at the beginning" after an Action was counted as the start of a second story. A later Situation now starts a new story only if it says when or where (a Situation cue, or a time at the start of the sentence).
+- **QUANTIFIED-RESULT (R8):** the "two" in a sentence about what *should* happen counted as a measured result and hid R8. A number in a main clause with "would" or "should" no longer counts, for the Result label or for the fact.
+- **R13, R45:** use the new fact MAIN-DURATION (first turn only). Answering our own follow-up no longer makes an answer "too long". R12 still uses the total, which is the lenient direction. R13's marker is now the first turn.
+- **R13 tip:** said "the marked part is where the setup ran long", but the rule does not look at the setup (14 % of the words here). Reworded.
+- **Lexicon:** "I took away", "my takeaway", "the takeaway" (Result cue and reflection). "What I took away is …" was labeled Action.
+- **Seen and not changed:** an answer to a follow-up that only says what one *would* do is not flagged by R9 when the first answer was told in the past tense (the share is taken over both). "like" is counted only where spaCy tags it as an interjection, so some fillers are missed.
+
 ## 2026-11-29 — M1 and planner
 
 - **JD cues** match spaCy lemmas and -ing forms ("debugging" → debug), so no lexicon change was needed. The five job-description fixtures are written by us, not real postings.

@@ -54,6 +54,10 @@ class DeliveryAnalyzer:
         """Time from the first to the last word of each turn, summed over turns."""
         return sum(t[-1].end_ms - t[0].start_ms for t in self.turns)
 
+    def main_turn(self) -> TimeSpan | None:
+        """The first turn: the answer itself, without the answers to follow-ups."""
+        return TimeSpan(self.turns[0][0].start_ms, self.turns[0][-1].end_ms) if self.turns else None
+
     def speaking_ms(self) -> int:
         """Duration without the long pauses."""
         return self.duration_ms() - sum(p.ms for p in self.long_pauses())

@@ -48,14 +48,14 @@ Generated from `backend/knowledge/rules.yaml` by `backend/scripts/rules_table.py
 | ID | Name | Priority | IF | THEN | Follow-up |
 |---|---|---:|---|---|---|
 | R12 | answer-too-short | 20 | `(ANSWER ?a)`<br>`(ANSWER-DURATION ?a ?seconds)`<br>`answer_duration ?seconds is SHORT` | `(TOO-SHORT ?a)`; `(ISSUE ?a organization too-short)` |  |
-| R13 | answer-too-long | 20 | `(ANSWER ?a)`<br>`(ANSWER-DURATION ?a ?seconds)`<br>`answer_duration ?seconds is LONG` | `(TOO-LONG ?a)`; `(ISSUE ?a organization too-long)` |  |
+| R13 | answer-too-long | 20 | `(ANSWER ?a)`<br>`(MAIN-DURATION ?a ?seconds)`<br>`answer_duration ?seconds is LONG` | `(TOO-LONG ?a)`; `(ISSUE ?a organization too-long)` |  |
 | R14a | fast-pace | 20 | `(ANSWER ?a)`<br>`(PACE ?a ?wpm)`<br>`pace ?wpm is FAST` | `(CLARITY-ISSUE ?a fast-pace all)`; `(ISSUE ?a clarity fast-pace)` |  |
 | R14b | filler-words | 20 | `(ANSWER ?a)`<br>`(FILLER-RATE ?a ?rate)`<br>`?rate > 6`<br>`(FILLER ?a ?word ?at)` | `(CLARITY-ISSUE ?a filler ?at)`; `(ISSUE ?a clarity fillers)` |  |
 | R41 | slow-pace | 20 | `(ANSWER ?a)`<br>`(PACE ?a ?wpm)`<br>`pace ?wpm is SLOW` | `(CLARITY-ISSUE ?a slow-pace all)`; `(ISSUE ?a clarity slow-pace)` |  |
 | R42 | long-pauses | 20 | `(ANSWER ?a)`<br>`?n = COUNT (LONG-PAUSE ?a ?_ ?_)`<br>`?n >= 3`<br>`(LONG-PAUSE ?a ?at ?ms)` | `(CLARITY-ISSUE ?a pause ?at)`; `(ISSUE ?a clarity long-pauses)` |  |
 | R43 | hedging | 20 | `(ANSWER ?a)`<br>`(ANSWER-DURATION ?a ?s)`<br>`?h = COUNT (HEDGE ?a ?_ ?_)`<br>`?rate = ?h * 60 / max(?s, 1)`<br>`?rate > 3`<br>`(HEDGE ?a ?phrase ?at)` | `(CLARITY-ISSUE ?a hedge ?at)`; `(ISSUE ?a clarity hedging)` |  |
 | R44 | clear-delivery | 15 | `(ANSWER ?a)`<br>`(PACE ?a ?wpm)`<br>`pace ?wpm is NORMAL`<br>`(FILLER-RATE ?a ?rate)`<br>`?rate <= 3` | `(STRENGTH ?a clarity clear-delivery)` |  |
-| R45 | good-length | 15 | `(ANSWER ?a)`<br>`(ANSWER-DURATION ?a ?s)`<br>`answer_duration ?s is IDEAL` | `(STRENGTH ?a organization good-length)` |  |
+| R45 | good-length | 15 | `(ANSWER ?a)`<br>`(MAIN-DURATION ?a ?s)`<br>`answer_duration ?s is IDEAL` | `(STRENGTH ?a organization good-length)` |  |
 
 ## session_control (6)
 

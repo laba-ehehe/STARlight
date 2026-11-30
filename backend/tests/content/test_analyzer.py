@@ -144,6 +144,29 @@ def test_story_count(nlp):
     assert ContentAnalyzer(fixture("strong"), nlp).story_count() == 1
 
 
+def test_a_remark_in_the_middle_is_not_a_new_story(nlp):
+    one = ("Last summer I was an intern. I wrote a parser. "
+           "Honestly, it was really hard at the beginning. "
+           + "I asked for help. I fixed the parser. I tested it. " * 3)
+    c = analyze(nlp, one)
+    assert [s.label for s in c.segments].count("situation") == 2     # still labeled
+    assert c.story_count() == 1
+
+
+def test_a_number_in_what_should_happen_is_not_a_result(nlp):
+    c = analyze(nlp, "I check the forms. Users should never see two different answers.")
+    assert c.quantified_results() == [] and c.in_label("result") == []
+    assert analyze(nlp, "As a result, it would save 20 percent.").quantified_results() == []
+    assert analyze(nlp, "As a result, we could cut the cost by 20 percent.").quantified_results()
+
+
+def test_takeaway_is_a_reflection_and_not_an_action(nlp):
+    c = analyze(nlp, "I fixed the server. I tested it twice. I told the team. "
+                     "And what I took away is that planning comes first.")
+    assert c.reflection() is not None
+    assert c.in_label("result")[-1].text.startswith("And what I took away")
+
+
 def test_hedges_blame_and_generic_claims(nlp):
     c = analyze(nlp, "I always help. I think it was his fault.")
     assert [m.phrase for m in c.generic_claims()] == ["I always"]
